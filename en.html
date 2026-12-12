@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' file:; img-src 'self' file:; font-src data:; script-src 'self' file:">
+<title>박재홍 · Backend Engineer</title>
+<meta name="description" content="Java and Spring backend work for Wigul and Beach Complex with tests and contributions to public projects.">
+<meta name="theme-color" content="#faf9f4">
+<meta property="og:title" content="박재홍 · Backend Engineer">
+<meta property="og:description" content="Java and Spring backend work for Wigul and Beach Complex with tests and contributions to public projects.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<link rel="alternate" hreflang="en" href="./en.html">
+<link rel="alternate" hreflang="ko" href="./index.html">
+<link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
+<link rel="stylesheet" href="./assets/type.css">
+<link rel="stylesheet" href="./assets/site.css">
+<link rel="stylesheet" href="./assets/print.css" media="print">
+<script defer src="./assets/contact.js"></script>
+<script defer src="./assets/home.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to content</a>
+<header class="bar-top"><div class="wrap">
+<a class="brand" href="#top"><img src="assets/mark.svg" width="31" height="31" alt="">PHJ2000</a>
+<nav aria-label="Projects and skills">
+<a href="#wigul">Wigul</a><a href="#beach">Beach Complex</a><a href="#oss">Contributions</a><a href="#skills">Skills</a>
+<a href="prs-en.html">PR index</a>
+</nav>
+<div class="tools"><a class="language" href="index.html" hreflang="ko" lang="ko">한국어</a>
+<a href="https://github.com/PHJ2000" class="profile">GitHub<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+</div></header>
+<main id="content" tabindex="-1"><div class="screen"><div class="wrap hero">
+ <div class="bio">
+  <div class="eyebrow"><span></span>Java 21 &nbsp; / &nbsp; Spring Boot</div>
+  <h1>Backend Engineer<br><em>박재홍</em></h1>
+  <p>I design APIs that keep data consistent across concurrent requests and restarts. I reproduce failure cases in tests and follow requests through logs and traces.</p>
+  <div class="actions"><a class="button solid" href="portfolio-en.pdf" download><svg aria-hidden="true" viewBox="0 0 18 18" width="17" height="17"><path d="M9 2v10m-4-4 4 4 4-4M3 13v3h12v-3"/></svg> Portfolio PDF</a><a class="button" data-mail  hidden><svg aria-hidden="true" viewBox="0 0 18 18" width="18" height="18"><rect x="1" y="3" width="16" height="12" rx="2"/><path d="m2 4 7 6 7-6"/></svg>Email</a></div>
+ </div>
+ <div class="figure">
+  <div class="figure-top"><span class="legend">TEST LOG</span>
+  <div class="options" role="group" aria-label="Choose an experiment" hidden>
+   <button type="button" aria-controls="reservations" aria-pressed="true">Concurrency</button>
+   <button type="button" aria-controls="queries" aria-pressed="false">Queries</button>
+  </div></div>
+  <div id="reservations">
+   <div class="drawing"><svg class="requests" viewBox="0 0 482 207" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <g fill="none">
+ <path d="M38 30 H65 C124 30 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="30" r="4" fill="#a0efc2"/><path d="M38 46 H65 C124 46 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="46" r="4" fill="#a0efc2"/><path d="M38 62 H65 C124 62 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="62" r="4" fill="#a0efc2"/><path d="M38 78 H65 C124 78 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="78" r="4" fill="#a0efc2"/><path d="M38 94 H65 C124 94 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="94" r="4" fill="#a0efc2"/><path d="M38 110 H65 C124 110 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="110" r="4" fill="#a0efc2"/><path d="M38 126 H65 C124 126 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="126" r="4" fill="#a0efc2"/><path d="M38 142 H65 C124 142 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="142" r="4" fill="#a0efc2"/><path d="M38 158 H65 C124 158 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="158" r="4" fill="#a0efc2"/><path d="M38 174 H65 C124 174 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="174" r="4" fill="#a0efc2"/>
+ <circle cx="196" cy="102" r="47" fill="#113f39" stroke="#528e7c" stroke-dasharray="3 5"/>
+ <circle cx="196" cy="102" r="38" fill="#173f39" stroke="#a0efc2" stroke-width="1.5"/>
+ <g stroke="#bff8c9" stroke-width="2">
+ <ellipse cx="196" cy="90" rx="16" ry="6"/>
+ <path d="M180 90v24a16 6 0 0 0 32 0V90m-32 12a16 6 0 0 0 32 0"/>
+ </g>
+ <path d="M234 102C280 102 280 49 317 49h15" stroke="#a7f7b6" stroke-width="2"/>
+ <path d="M234 102C280 102 280 155 317 155h15" stroke="#a6cfc7" stroke-width="2" stroke-dasharray="5 5"/>
+ <circle cx="335" cy="49" r="6" fill="#baffbd"/>
+ <circle cx="335" cy="155" r="6" fill="#c9dbd8"/>
+ </g>
+ <g font-size="16" font-family="PHJ,system-ui,sans-serif" fill="#cbe2db">
+ <text x="10" y="201">10 POST</text>
+ <text x="196" y="173" text-anchor="middle" font-size="15" letter-spacing="1.2">UNIQUE</text>
+ <text x="356" y="45" fill="#baffbd" font-size="24" font-weight="740">201 × 1</text>
+ <text x="356" y="69">Created</text>
+ <text x="356" y="151" fill="#f1f9f8" font-size="24" font-weight="740">409 × 9</text>
+ <text x="356" y="175">Conflict</text>
+ </g></svg></div>
+   <p class="sr">One request returned 201 and nine duplicates returned 409.</p>
+   <div class="caption"><div><b>Ten requests, one reservation</b><span>Same person, beach and time</span></div><a href="#beach-reservation">Read case<svg aria-hidden="true" viewBox="0 0 18 18" width="17" height="17"><path d="M2 9h14m-6-6 6 6-6 6"/></svg></a></div>
+  </div>
+  <div id="queries" hidden>
+   <div class="drawing"><div class="queries">
+ <div><b>Voted posts</b><div><span>Before</span><i aria-hidden="true" class="bar count-44"></i><strong>44</strong></div><div><span>After</span><i aria-hidden="true" class="bar count-4"></i><strong>4</strong></div></div>
+ <div><b>My posts</b><div><span>Before</span><i aria-hidden="true" class="bar count-24"></i><strong>24</strong></div><div><span>After</span><i aria-hidden="true" class="bar count-5"></i><strong>5</strong></div></div>
+ </div></div>
+   <div class="caption"><div><b>SQL statements per list</b><span>20 rows each · Hibernate statistics</span></div><a href="#wigul-query">Read case<svg aria-hidden="true" viewBox="0 0 18 18" width="17" height="17"><path d="M2 9h14m-6-6 6 6-6 6"/></svg></a></div>
+  </div>
+ </div>
+</div><nav class="wrap overview" aria-label="Contents"><a href="#wigul"><span>01</span><span><b>Wigul<svg aria-hidden="true" viewBox="0 0 18 18" width="17" height="17"><path d="M2 9h14m-6-6 6 6-6 6"/></svg></b><small>Decisions and budgets</small></span><strong>110 PRs</strong></a><a href="#beach"><span>02</span><span><b>Beach Complex<svg aria-hidden="true" viewBox="0 0 18 18" width="17" height="17"><path d="M2 9h14m-6-6 6 6-6 6"/></svg></b><small>Reservations and recovery</small></span><strong>79 PRs</strong></a><a href="#oss"><span>03</span><span><b>External<svg aria-hidden="true" viewBox="0 0 18 18" width="17" height="17"><path d="M2 9h14m-6-6 6 6-6 6"/></svg></b><small>79 public repositories</small></span><strong>110 PRs</strong></a></nav><section class="wrap project section" id="wigul">
+ <div class="abstract"><span class="kicker"><span>01</span>PROJECT</span>
+ <h2>Wigul</h2>
+ <p class="role">Backend · Deployment & operations</p><p class="period">2026.03 — 2026.11</p>
+ <p class="abstract-text">A spending journal with a budget check. I built sign-in, saved items, purchase decisions and a seven-day follow-up.</p>
+ <ol class="flow"><li>Save</li><li>Check budget</li><li>Decide</li><li>Reflect in 7 days</li></ol>
+ <div class="refs"><a href="https://github.com/SaGongSa-404/404_BE">Repository<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://play.google.com/store/apps/details?id=com.sa0sa.wigul&amp;hl=ko&amp;gl=KR">Google Play<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ <a href="prs-en.html#wigul" class="browse">110 merged PRs<svg aria-hidden="true" viewBox="0 0 18 18" width="17" height="17"><path d="M2 9h14m-6-6 6 6-6 6"/></svg></a>
+ </div>
+ <div class="cases">
+ <div class="detail-nav"><button type="button" class="expand" hidden>Expand all</button></div>
+ <article id="wigul-query" tabindex="-1">
+ <div class="case-heading"><span>W01 &nbsp; / &nbsp; JPA</span><a class="permalink" aria-label="Reducing queries for a 20-item page · Permalink" href="#wigul-query"><svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M6.5 5.5 9 3a4.25 4.25 0 0 1 6 6l-2 2M5 7 3 9a4.25 4.25 0 0 0 6 6l2.5-2.5m-6-1 7-7"/></svg></a></div>
+ <h3>Reducing queries for a 20-item page</h3><p class="result">Voted posts 44 → 4 · My posts 24 → 5</p>
+ <details open>
+ <summary><span>Approach and evidence</span><svg aria-hidden="true" viewBox="0 0 18 18" width="22" height="22"><path d="M3 9h12"/><path class="vertical" d="M9 3v12"/></svg></summary>
+ <dl class="entries"><div><dt>Context</dt><dd>The profile page fetched votes per post. The votes page fetched authors and items one at a time.</dd></div><div><dt>Change</dt><dd>I batched votes for all post IDs, fetched posts with authors and items in one join, and indexed active votes by user and date.</dd></div><div><dt>Evidence</dt><dd>The PostgreSQL test resets Hibernate statistics and counts prepared statements for 20 rows per list. It does not measure latency.</dd></div></dl>
+ <div class="refs"><a href="https://github.com/SaGongSa-404/404_BE/pull/246">PR #246<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/SaGongSa-404/404_BE/blob/9f87823e9f26fbcc84ecd6a0fbb74f54f5351d95/src/test/java/com/sagongsa/backend/mypage/MypageQueryCountIntegrationTest.java#L45-L89">Integration test<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </details>
+</article>
+<article id="wigul-decision" tabindex="-1">
+ <div class="case-heading"><span>W02 &nbsp; / &nbsp; PostgreSQL</span><a class="permalink" aria-label="Keeping decisions and budgets together · Permalink" href="#wigul-decision"><svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M6.5 5.5 9 3a4.25 4.25 0 0 1 6 6l-2 2M5 7 3 9a4.25 4.25 0 0 0 6 6l2.5-2.5m-6-1 7-7"/></svg></a></div>
+ <h3>Keeping decisions and budgets together</h3><p class="result">All-or-nothing writes · One budget change</p>
+ <details>
+ <summary><span>Approach and evidence</span><svg aria-hidden="true" viewBox="0 0 18 18" width="22" height="22"><path d="M3 9h12"/><path class="vertical" d="M9 3v12"/></svg></summary>
+ <dl class="entries"><div><dt>Context</dt><dd>Confirming a purchase updates an item, the budget, a reminder and an event. A partial write could leave the balance out of sync.</dd></div><div><dt>Change</dt><dd>I committed the four writes in one transaction and returned a snapshot of the decision. Database constraints also enforce amount ranges and uniqueness.</dd></div><div><dt>Evidence</dt><dd>On PostgreSQL in Testcontainers, I checked rollback after a failed reminder write and a single budget change for concurrent confirmations.</dd></div></dl>
+ <div class="refs"><a href="https://github.com/SaGongSa-404/404_BE/pull/6">PR #6<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/SaGongSa-404/404_BE/pull/20">PR #20<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/SaGongSa-404/404_BE/pull/48">PR #48<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/SaGongSa-404/404_BE/blob/9f87823e9f26fbcc84ecd6a0fbb74f54f5351d95/src/test/java/com/sagongsa/backend/decision/DecisionApiIntegrationTest.java#L51-L96">Integration test<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </details>
+</article>
+<article id="wigul-queue" tabindex="-1">
+ <div class="case-heading"><span>W03 &nbsp; / &nbsp; Worker</span><a class="permalink" aria-label="Rejecting stale worker results · Permalink" href="#wigul-queue"><svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M6.5 5.5 9 3a4.25 4.25 0 0 1 6 6l-2 2M5 7 3 9a4.25 4.25 0 0 0 6 6l2.5-2.5m-6-1 7-7"/></svg></a></div>
+ <h3>Rejecting stale worker results</h3><p class="result">Old attempts cannot finish a reclaimed job</p>
+ <details>
+ <summary><span>Approach and evidence</span><svg aria-hidden="true" viewBox="0 0 18 18" width="22" height="22"><path d="M3 9h12"/><path class="vertical" d="M9 3v12"/></svg></summary>
+ <dl class="entries"><div><dt>Context</dt><dd>After a slow import was reclaimed, the old worker could still write its result.</dd></div><div><dt>Change</dt><dd>I returned 202 and a status URL, claimed work with SKIP LOCKED and coalesced identical URLs. The attempt number guards writes to the lead job and its followers.</dd></div><div><dt>Evidence</dt><dd>I expired the claim and replayed both success and failure from the old worker. Neither could overwrite the new job or its followers.</dd></div></dl>
+ <div class="refs"><a href="https://github.com/SaGongSa-404/404_BE/pull/191">PR #191<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/SaGongSa-404/404_BE/pull/224">PR #224<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/SaGongSa-404/404_BE/pull/260">PR #260<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/SaGongSa-404/404_BE/blob/9f87823e9f26fbcc84ecd6a0fbb74f54f5351d95/src/test/java/com/sagongsa/backend/itemimport/job/ShoppingImportJobOwnershipIntegrationTest.java">Integration test<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </details>
+</article>
+<article id="wigul-deploy" tabindex="-1">
+ <div class="case-heading"><span>W04 &nbsp; / &nbsp; Caddy</span><a class="permalink" aria-label="Checking health before switching traffic · Permalink" href="#wigul-deploy"><svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M6.5 5.5 9 3a4.25 4.25 0 0 1 6 6l-2 2M5 7 3 9a4.25 4.25 0 0 0 6 6l2.5-2.5m-6-1 7-7"/></svg></a></div>
+ <h3>Checking health before switching traffic</h3><p class="result">Switch and return rehearsed on one QA VM</p>
+ <details>
+ <summary><span>Approach and evidence</span><svg aria-hidden="true" viewBox="0 0 18 18" width="22" height="22"><path d="M3 9h12"/><path class="vertical" d="M9 3v12"/></svg></summary>
+ <dl class="entries"><div><dt>Context</dt><dd>Replacing the running QA process directly could drop requests while the new version started.</dd></div><div><dt>Change</dt><dd>I started the new build on 8081, checked /health and switched Caddy. It routes back after 8080 recovers and stays on 8081 if replacement fails.</dd></div><div><dt>Evidence</dt><dd>I rehearsed both switches on the GCP QA server. A host failure still affects both processes. Schema changes require a compatibility check.</dd></div></dl>
+ <div class="refs"><a href="https://github.com/SaGongSa-404/404_BE/pull/174">PR #174<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/SaGongSa-404/404_BE/pull/253">Rate limits & metrics · #253<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </details>
+</article>
+ <aside><h3>Idempotent requests</h3><p>I combined the user and Idempotency-Key so retries return the saved result. A separate request can still save the same item again.</p><div class="refs"><a href="https://github.com/SaGongSa-404/404_BE/pull/180">PR #180<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div></aside>
+ </div></section>
+<section class="wrap project section" id="beach">
+ <div class="abstract"><span class="kicker"><span>02</span>PROJECT</span>
+ <h2>Beach Complex</h2>
+ <p class="role">Backend · Infrastructure</p><p class="period">2025.10 — 2026.11</p>
+ <p class="abstract-text">A location-based service for beach conditions, reservations and alerts. I worked on the backend, AWS delivery, logging and distributed tracing.</p>
+ <ol class="flow"><li>Collect</li><li>Find nearby</li><li>Reserve</li><li>Notify</li></ol>
+ <div class="refs"><a href="https://github.com/Beach-complex/Beach_complex">Repository<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ <a href="prs-en.html#beach" class="browse">79 merged PRs<svg aria-hidden="true" viewBox="0 0 18 18" width="17" height="17"><path d="M2 9h14m-6-6 6 6-6 6"/></svg></a>
+ </div>
+ <div class="cases">
+ <div class="detail-nav"><button type="button" class="expand" hidden>Expand all</button></div>
+ <article id="beach-reservation" tabindex="-1">
+ <div class="case-heading"><span>B01 &nbsp; / &nbsp; Concurrency</span><a class="permalink" aria-label="Handling ten concurrent reservations · Permalink" href="#beach-reservation"><svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M6.5 5.5 9 3a4.25 4.25 0 0 1 6 6l-2 2M5 7 3 9a4.25 4.25 0 0 0 6 6l2.5-2.5m-6-1 7-7"/></svg></a></div>
+ <h3>Handling ten concurrent reservations</h3><p class="result">One 201 · Nine 409s · One row stored</p>
+ <details open>
+ <summary><span>Approach and evidence</span><svg aria-hidden="true" viewBox="0 0 18 18" width="22" height="22"><path d="M3 9h12"/><path class="vertical" d="M9 3v12"/></svg></summary>
+ <dl class="entries"><div><dt>Context</dt><dd>Two requests for the same person, beach and time could both pass the first lookup. The response depended on when the conflict surfaced.</dd></div><div><dt>Change</dt><dd>I kept the UNIQUE constraint and mapped duplicates, including conflicts detected at write time, to HTTP 409 with RESERVATION_DUPLICATE.</dd></div><div><dt>Evidence</dt><dd>I used MockMvc with a fixed clock, a real repository and ten threads. I asserted the responses and final row count, and tested rebooking after cancellation.</dd></div></dl>
+ <div class="refs"><a href="https://github.com/Beach-complex/Beach_complex/pull/155">PR #155<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/blob/35123a7a0120f009fe55fde35a5c30b14393b835/src/test/java/com/beachcheck/reservation/integration/ReservationControllerIntegrationTest.java#L511-L599">Integration test<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </details>
+</article>
+<article id="beach-email" tabindex="-1">
+ <div class="case-heading"><span>B02 &nbsp; / &nbsp; Retry</span><a class="permalink" aria-label="Resuming verification emails after restart · Permalink" href="#beach-email"><svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M6.5 5.5 9 3a4.25 4.25 0 0 1 6 6l-2 2M5 7 3 9a4.25 4.25 0 0 0 6 6l2.5-2.5m-6-1 7-7"/></svg></a></div>
+ <h3>Resuming verification emails after restart</h3><p class="result">Durable history · Up to four attempts</p>
+ <details>
+ <summary><span>Approach and evidence</span><svg aria-hidden="true" viewBox="0 0 18 18" width="22" height="22"><path d="M3 9h12"/><path class="vertical" d="M9 3v12"/></svg></summary>
+ <dl class="entries"><div><dt>Context</dt><dd>Stopping the server discarded pending messages and their retry state.</dd></div><div><dt>Change</dt><dd>I stored the token and encrypted job together. Workers commit the attempt number before calling SMTP outside the transaction. An expired lease allows recovery.</dd></div><div><dt>Evidence</dt><dd>I restarted the application context against the same database and tested two workers and stale completions. A failed write after SMTP acceptance can still cause duplicate delivery.</dd></div></dl>
+ <div class="refs"><a href="https://github.com/Beach-complex/Beach_complex/pull/271">PR #271<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/blob/35123a7a0120f009fe55fde35a5c30b14393b835/src/test/java/com/beachcheck/auth/integration/EmailJobIntegrationTest.java#L73-L298">Integration test<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </details>
+</article>
+<article id="beach-trace" tabindex="-1">
+ <div class="case-heading"><span>B03 &nbsp; / &nbsp; Tracing</span><a class="permalink" aria-label="Following a request across async work · Permalink" href="#beach-trace"><svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M6.5 5.5 9 3a4.25 4.25 0 0 1 6 6l-2 2M5 7 3 9a4.25 4.25 0 0 0 6 6l2.5-2.5m-6-1 7-7"/></svg></a></div>
+ <h3>Following a request across async work</h3><p class="result">Linked logs and traces in both directions</p>
+ <details>
+ <summary><span>Approach and evidence</span><svg aria-hidden="true" viewBox="0 0 18 18" width="22" height="22"><path d="M3 9h12"/><path class="vertical" d="M9 3v12"/></svg></summary>
+ <dl class="entries"><div><dt>Context</dt><dd>Separate HTTP, email and scheduler logs made it hard to tell where processing had stalled.</dd></div><div><dt>Change</dt><dd>I instrumented spans with Micrometer and OpenTelemetry, included trace IDs in logs, linked recovered jobs to their origin and shipped logs via Alloy to Loki.</dd></div><div><dt>Evidence</dt><dd>An in-memory exporter verified parent spans, propagated errors and log-context cleanup. I limited scheduler outcomes to success, skipped and error.</dd></div></dl>
+ <div class="refs"><a href="https://github.com/Beach-complex/Beach_complex/pull/236">PR #236<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/pull/237">PR #237<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/pull/243">PR #243<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/pull/244">PR #244<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/pull/246">PR #246<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/pull/264">PR #264<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </details>
+</article>
+<article id="beach-deploy" tabindex="-1">
+ <div class="case-heading"><span>B04 &nbsp; / &nbsp; AWS</span><a class="permalink" aria-label="Locating failures in the EC2 pipeline · Permalink" href="#beach-deploy"><svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M6.5 5.5 9 3a4.25 4.25 0 0 1 6 6l-2 2M5 7 3 9a4.25 4.25 0 0 0 6 6l2.5-2.5m-6-1 7-7"/></svg></a></div>
+ <h3>Locating failures in the EC2 pipeline</h3><p class="result">Sep 18 deployed · Nov 1 stopped at SSH</p>
+ <details>
+ <summary><span>Approach and evidence</span><svg aria-hidden="true" viewBox="0 0 18 18" width="22" height="22"><path d="M3 9h12"/><path class="vertical" d="M9 3v12"/></svg></summary>
+ <dl class="entries"><div><dt>Context</dt><dd>A completed image build can still be followed by a connection or startup failure.</dd></div><div><dt>Change</dt><dd>I tagged images by commit SHA, pushed to GHCR and loaded settings on EC2. After deployment I checked Actuator health and captured container state and logs on failure.</dd></div><div><dt>Evidence</dt><dd>The November 1, 2026 run reached the registry but stopped at EC2 SSH. I could not verify a successful recovery by the snapshot date.</dd></div></dl>
+ <div class="refs"><a href="https://github.com/Beach-complex/Beach_complex/pull/209">PR #209<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/pull/216">PR #216<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/actions/runs/35329635508">09.18 · Success<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/actions/runs/41298701025">11.01 · Failure<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </details>
+</article>
+ <aside><h3>Collecting conditions</h3><p>I separated observations from the current state used for reads. Collection continues at other stations when one station does not respond.</p><div class="refs"><a href="https://github.com/Beach-complex/Beach_complex/pull/96">PR #96<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div></aside>
+ </div></section><section class="wrap section contributions" id="oss">
+ <div class="oss-top"><div><span class="kicker"><span>03</span>CONTRIBUTIONS</span>
+ <h2>Public contributions</h2>
+ <p>110 PRs merged across 79 external repositories. The checks below come from my notes on each PR.</p></div>
+ <a href="prs-en.html#external" class="button">Browse contributions<svg aria-hidden="true" viewBox="0 0 18 18" width="17" height="17"><path d="M2 9h14m-6-6 6 6-6 6"/></svg></a>
+ </div>
+ <div class="oss-grid"><article>
+ <a href="https://github.com/networknt/json-schema-validator" class="repo">networknt/json-schema-validator<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a>
+ <code>9007199254740993 % 2</code>
+ <h3>Keeping large integers exact</h3>
+ <p>Rounding through a double made 9007199254740993 appear even. I preserved integer and BigDecimal values in multipleOf checks. Digits lost by the reader cannot be recovered.</p>
+ <p class="verify">138 regression cases on master and 136 on 2.x passed</p>
+ <div class="refs"><a href="https://github.com/networknt/json-schema-validator/pull/1290">PR #1290<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/networknt/json-schema-validator/pull/1291">PR #1291<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </article>
+<article>
+ <a href="https://github.com/RoaringBitmap/RoaringBitmap" class="repo">RoaringBitmap/RoaringBitmap<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a>
+ <code>Roaring64Bitmap.remove()</code>
+ <h3>A broken round trip after removal</h3>
+ <p>Removing a value could replace a bitmap container with an array while leaving a stale reference behind. I retained the replacement so portable serialization round-trips correctly.</p>
+ <p class="verify">Reproduced the transition with three high keys</p>
+ <div class="refs"><a href="https://github.com/RoaringBitmap/RoaringBitmap/pull/853">PR #853<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </article>
+<article>
+ <a href="https://github.com/javaparser/javaparser" class="repo">javaparser/javaparser<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a>
+ <code>- -x   ≠   --x</code>
+ <h3>Preserving unary operator boundaries</h3>
+ <p>Two unary minus signs could become a decrement. I fixed token boundaries in three printers while preserving existing increment and decrement operators.</p>
+ <p class="verify">22 of 33 regressions failed before the fix. All 33 passed after it.</p>
+ <div class="refs"><a href="https://github.com/javaparser/javaparser/pull/5151">PR #5151<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </article>
+<article>
+ <a href="https://github.com/jdbc-observations/datasource-proxy" class="repo">jdbc-observations/datasource-proxy<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a>
+ <code>NUL   →   \u0000</code>
+ <h3>Valid JSON logs for control characters</h3>
+ <p>Control characters in SQL broke JSON logs. I retained short escapes and used Unicode escapes for the remaining characters below U+0020.</p>
+ <p class="verify">533 tests passed on Java 8. JSON parsing recovered the original SQL.</p>
+ <div class="refs"><a href="https://github.com/jdbc-observations/datasource-proxy/pull/135">PR #135<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </article></div>
+ <p class="fine">2026.12.12 KST · These are merged public pull requests authored by PHJ2000. The external count excludes personal repositories, both service teams, a study group and a workshop. Separate ports of the same change count as separate PRs.</p>
+</section><section class="wrap section skills" id="skills">
+ <div><span class="kicker"><span>04</span>STACK</span><h2>Technology</h2></div>
+ <dl><div><dt>Backend</dt><dd>Java 21 · Spring Boot · MVC · Security · JPA · Hibernate · JdbcTemplate · JWT · OAuth</dd></div><div><dt>Data</dt><dd>PostgreSQL · PostGIS · Flyway · Caffeine</dd></div><div><dt>Testing</dt><dd>JUnit 5 · MockMvc · Testcontainers · JaCoCo</dd></div><div><dt>Delivery</dt><dd>GitHub Actions · Docker · GHCR · AWS EC2 · GCP VM · Caddy · systemd</dd></div><div><dt>Observability</dt><dd>Micrometer Tracing · OpenTelemetry · Tempo · Alloy · Loki · Grafana</dd></div></dl>
+ </section></div><div class="paper"><section class="sheet sheet-1">
+ <div class="mast"><strong>PHJ2000</strong><span>BACKEND ENGINEERING</span><span>2026.12.12 · KST</span></div>
+ <div class="paper-body">
+ <h1>박재홍 <small>Backend Engineer</small></h1>
+ <p class="paper-bio">I design APIs that keep data consistent across concurrent requests and restarts. I reproduce failure cases in tests and follow requests through logs and traces.</p>
+ <div class="contacts"><a class="email" data-mail data-address hidden></a><a href="https://github.com/PHJ2000">github.com/PHJ2000<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ <div class="paper-fig">
+  <div><b>Beach Complex</b><svg class="requests" viewBox="0 0 482 207" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <g fill="none">
+ <path d="M38 30 H65 C124 30 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="30" r="4" fill="#a0efc2"/><path d="M38 46 H65 C124 46 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="46" r="4" fill="#a0efc2"/><path d="M38 62 H65 C124 62 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="62" r="4" fill="#a0efc2"/><path d="M38 78 H65 C124 78 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="78" r="4" fill="#a0efc2"/><path d="M38 94 H65 C124 94 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="94" r="4" fill="#a0efc2"/><path d="M38 110 H65 C124 110 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="110" r="4" fill="#a0efc2"/><path d="M38 126 H65 C124 126 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="126" r="4" fill="#a0efc2"/><path d="M38 142 H65 C124 142 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="142" r="4" fill="#a0efc2"/><path d="M38 158 H65 C124 158 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="158" r="4" fill="#a0efc2"/><path d="M38 174 H65 C124 174 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="174" r="4" fill="#a0efc2"/>
+ <circle cx="196" cy="102" r="47" fill="#113f39" stroke="#528e7c" stroke-dasharray="3 5"/>
+ <circle cx="196" cy="102" r="38" fill="#173f39" stroke="#a0efc2" stroke-width="1.5"/>
+ <g stroke="#bff8c9" stroke-width="2">
+ <ellipse cx="196" cy="90" rx="16" ry="6"/>
+ <path d="M180 90v24a16 6 0 0 0 32 0V90m-32 12a16 6 0 0 0 32 0"/>
+ </g>
+ <path d="M234 102C280 102 280 49 317 49h15" stroke="#a7f7b6" stroke-width="2"/>
+ <path d="M234 102C280 102 280 155 317 155h15" stroke="#a6cfc7" stroke-width="2" stroke-dasharray="5 5"/>
+ <circle cx="335" cy="49" r="6" fill="#baffbd"/>
+ <circle cx="335" cy="155" r="6" fill="#c9dbd8"/>
+ </g>
+ <g font-size="16" font-family="PHJ,system-ui,sans-serif" fill="#cbe2db">
+ <text x="10" y="201">10 POST</text>
+ <text x="196" y="173" text-anchor="middle" font-size="15" letter-spacing="1.2">UNIQUE</text>
+ <text x="356" y="45" fill="#baffbd" font-size="24" font-weight="740">201 × 1</text>
+ <text x="356" y="69">Created</text>
+ <text x="356" y="151" fill="#f1f9f8" font-size="24" font-weight="740">409 × 9</text>
+ <text x="356" y="175">Conflict</text>
+ </g></svg><strong>Ten requests, one row stored</strong><span>Same user, beach and reservation time</span></div>
+  <div><b>Wigul</b><div class="queries">
+ <div><b>Voted posts</b><div><span>Before</span><i aria-hidden="true" class="bar count-44"></i><strong>44</strong></div><div><span>After</span><i aria-hidden="true" class="bar count-4"></i><strong>4</strong></div></div>
+ <div><b>My posts</b><div><span>Before</span><i aria-hidden="true" class="bar count-24"></i><strong>24</strong></div><div><span>After</span><i aria-hidden="true" class="bar count-5"></i><strong>5</strong></div></div>
+ </div><strong>Statements per 20-row list</strong><span>Measured with Hibernate statistics</span></div>
+ </div>
+ <h2>Selected work</h2>
+ <div class="paper-menu">
+ <div><span>02</span><b>Wigul</b><span>Backend · Deployment & operations</span><strong>110 PRs</strong></div><div><span>03</span><b>Beach Complex</b><span>Backend · Infrastructure</span><strong>79 PRs</strong></div>
+ <div><span>04</span><b>Contributions</b><span>79 public repositories</span><strong>110 PRs</strong></div>
+ </div>
+ <h2>Technology</h2>
+ <dl class="print-skills"><div><dt>Backend</dt><dd>Java 21 · Spring Boot · MVC · Security · JPA · Hibernate · JdbcTemplate · JWT · OAuth</dd></div><div><dt>Data</dt><dd>PostgreSQL · PostGIS · Flyway · Caffeine</dd></div><div><dt>Testing</dt><dd>JUnit 5 · MockMvc · Testcontainers · JaCoCo</dd></div><div><dt>Delivery</dt><dd>GitHub Actions · Docker · GHCR · AWS EC2 · GCP VM · Caddy · systemd</dd></div><div><dt>Observability</dt><dd>Micrometer Tracing · OpenTelemetry · Tempo · Alloy · Loki · Grafana</dd></div></dl>
+ <p class="fine">Figures cover my merged public pull requests through the date above. Follow the PR numbers and test links for the original evidence.</p></div>
+ <div class="folio"><span>박재홍 · Backend Engineer</span><a href="https://github.com/PHJ2000">github.com/PHJ2000<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><b>01 / 04</b></div>
+ </section><section class="sheet sheet-2">
+ <div class="mast"><strong>PHJ2000</strong><span>PROJECT 01</span><span>2026.12.12 · KST</span></div>
+ <div class="paper-body"><div class="paper-header">
+ <h2>Wigul</h2><span>2026.03 — 2026.11</span></div>
+ <div class="paper-role">Backend · Deployment & operations · 110 PRs <span><a href="https://github.com/SaGongSa-404/404_BE">SaGongSa-404/404_BE<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://play.google.com/store/apps/details?id=com.sa0sa.wigul&amp;hl=ko&amp;gl=KR">Google Play<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></span></div>
+ <p>A spending journal with a budget check. I built sign-in, saved items, purchase decisions and a seven-day follow-up.</p>
+ <div class="paper-cases">
+ <article>
+ <h3><small>01</small> Reducing queries for a 20-item page</h3>
+ <p class="result">Voted posts 44 → 4 · My posts 24 → 5</p>
+ <dl class="entries"><div><dt>Context</dt><dd>The profile page fetched votes per post. The votes page fetched authors and items one at a time.</dd></div><div><dt>Change</dt><dd>I batched votes for all post IDs, fetched posts with authors and items in one join, and indexed active votes by user and date.</dd></div><div><dt>Evidence</dt><dd>The PostgreSQL test resets Hibernate statistics and counts prepared statements for 20 rows per list. It does not measure latency.</dd></div></dl>
+ <div class="refs"><a href="https://github.com/SaGongSa-404/404_BE/pull/246">PR #246<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/SaGongSa-404/404_BE/blob/9f87823e9f26fbcc84ecd6a0fbb74f54f5351d95/src/test/java/com/sagongsa/backend/mypage/MypageQueryCountIntegrationTest.java#L45-L89">Integration test<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </article><article>
+ <h3><small>02</small> Keeping decisions and budgets together</h3>
+ <p class="result">All-or-nothing writes · One budget change</p>
+ <dl class="entries"><div><dt>Context</dt><dd>Confirming a purchase updates an item, the budget, a reminder and an event. A partial write could leave the balance out of sync.</dd></div><div><dt>Change</dt><dd>I committed the four writes in one transaction and returned a snapshot of the decision. Database constraints also enforce amount ranges and uniqueness.</dd></div><div><dt>Evidence</dt><dd>On PostgreSQL in Testcontainers, I checked rollback after a failed reminder write and a single budget change for concurrent confirmations.</dd></div></dl>
+ <div class="refs"><a href="https://github.com/SaGongSa-404/404_BE/pull/6">PR #6<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/SaGongSa-404/404_BE/pull/20">PR #20<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/SaGongSa-404/404_BE/pull/48">PR #48<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/SaGongSa-404/404_BE/blob/9f87823e9f26fbcc84ecd6a0fbb74f54f5351d95/src/test/java/com/sagongsa/backend/decision/DecisionApiIntegrationTest.java#L51-L96">Integration test<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </article><article>
+ <h3><small>03</small> Rejecting stale worker results</h3>
+ <p class="result">Old attempts cannot finish a reclaimed job</p>
+ <dl class="entries"><div><dt>Context</dt><dd>After a slow import was reclaimed, the old worker could still write its result.</dd></div><div><dt>Change</dt><dd>I returned 202 and a status URL, claimed work with SKIP LOCKED and coalesced identical URLs. The attempt number guards writes to the lead job and its followers.</dd></div><div><dt>Evidence</dt><dd>I expired the claim and replayed both success and failure from the old worker. Neither could overwrite the new job or its followers.</dd></div></dl>
+ <div class="refs"><a href="https://github.com/SaGongSa-404/404_BE/pull/191">PR #191<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/SaGongSa-404/404_BE/pull/224">PR #224<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/SaGongSa-404/404_BE/pull/260">PR #260<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/SaGongSa-404/404_BE/blob/9f87823e9f26fbcc84ecd6a0fbb74f54f5351d95/src/test/java/com/sagongsa/backend/itemimport/job/ShoppingImportJobOwnershipIntegrationTest.java">Integration test<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </article><article>
+ <h3><small>04</small> Checking health before switching traffic</h3>
+ <p class="result">Switch and return rehearsed on one QA VM</p>
+ <dl class="entries"><div><dt>Context</dt><dd>Replacing the running QA process directly could drop requests while the new version started.</dd></div><div><dt>Change</dt><dd>I started the new build on 8081, checked /health and switched Caddy. It routes back after 8080 recovers and stays on 8081 if replacement fails.</dd></div><div><dt>Evidence</dt><dd>I rehearsed both switches on the GCP QA server. A host failure still affects both processes. Schema changes require a compatibility check.</dd></div></dl>
+ <div class="refs"><a href="https://github.com/SaGongSa-404/404_BE/pull/174">PR #174<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/SaGongSa-404/404_BE/pull/253">Rate limits & metrics · #253<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </article>
+ </div>
+ <div class="extra"><b>Idempotent requests</b> I combined the user and Idempotency-Key so retries return the saved result. A separate request can still save the same item again. <a href="https://github.com/SaGongSa-404/404_BE/pull/180">PR #180<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </div>
+ <div class="folio"><span>박재홍 · Backend Engineer</span><a href="https://github.com/PHJ2000">github.com/PHJ2000<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><b>02 / 04</b></div>
+ </section><section class="sheet sheet-3">
+ <div class="mast"><strong>PHJ2000</strong><span>PROJECT 02</span><span>2026.12.12 · KST</span></div>
+ <div class="paper-body"><div class="paper-header">
+ <h2>Beach Complex</h2><span>2025.10 — 2026.11</span></div>
+ <div class="paper-role">Backend · Infrastructure · 79 PRs <span><a href="https://github.com/Beach-complex/Beach_complex">Beach-complex/Beach_complex<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></span></div>
+ <p>A location-based service for beach conditions, reservations and alerts. I worked on the backend, AWS delivery, logging and distributed tracing.</p>
+ <div class="paper-cases">
+ <article>
+ <h3><small>01</small> Handling ten concurrent reservations</h3>
+ <p class="result">One 201 · Nine 409s · One row stored</p>
+ <dl class="entries"><div><dt>Context</dt><dd>Two requests for the same person, beach and time could both pass the first lookup. The response depended on when the conflict surfaced.</dd></div><div><dt>Change</dt><dd>I kept the UNIQUE constraint and mapped duplicates, including conflicts detected at write time, to HTTP 409 with RESERVATION_DUPLICATE.</dd></div><div><dt>Evidence</dt><dd>I used MockMvc with a fixed clock, a real repository and ten threads. I asserted the responses and final row count, and tested rebooking after cancellation.</dd></div></dl>
+ <div class="refs"><a href="https://github.com/Beach-complex/Beach_complex/pull/155">PR #155<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/blob/35123a7a0120f009fe55fde35a5c30b14393b835/src/test/java/com/beachcheck/reservation/integration/ReservationControllerIntegrationTest.java#L511-L599">Integration test<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </article><article>
+ <h3><small>02</small> Resuming verification emails after restart</h3>
+ <p class="result">Durable history · Up to four attempts</p>
+ <dl class="entries"><div><dt>Context</dt><dd>Stopping the server discarded pending messages and their retry state.</dd></div><div><dt>Change</dt><dd>I stored the token and encrypted job together. Workers commit the attempt number before calling SMTP outside the transaction. An expired lease allows recovery.</dd></div><div><dt>Evidence</dt><dd>I restarted the application context against the same database and tested two workers and stale completions. A failed write after SMTP acceptance can still cause duplicate delivery.</dd></div></dl>
+ <div class="refs"><a href="https://github.com/Beach-complex/Beach_complex/pull/271">PR #271<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/blob/35123a7a0120f009fe55fde35a5c30b14393b835/src/test/java/com/beachcheck/auth/integration/EmailJobIntegrationTest.java#L73-L298">Integration test<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </article><article>
+ <h3><small>03</small> Following a request across async work</h3>
+ <p class="result">Linked logs and traces in both directions</p>
+ <dl class="entries"><div><dt>Context</dt><dd>Separate HTTP, email and scheduler logs made it hard to tell where processing had stalled.</dd></div><div><dt>Change</dt><dd>I instrumented spans with Micrometer and OpenTelemetry, included trace IDs in logs, linked recovered jobs to their origin and shipped logs via Alloy to Loki.</dd></div><div><dt>Evidence</dt><dd>An in-memory exporter verified parent spans, propagated errors and log-context cleanup. I limited scheduler outcomes to success, skipped and error.</dd></div></dl>
+ <div class="refs"><a href="https://github.com/Beach-complex/Beach_complex/pull/236">PR #236<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/pull/237">PR #237<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/pull/243">PR #243<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/pull/244">PR #244<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/pull/246">PR #246<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/pull/264">PR #264<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </article><article>
+ <h3><small>04</small> Locating failures in the EC2 pipeline</h3>
+ <p class="result">Sep 18 deployed · Nov 1 stopped at SSH</p>
+ <dl class="entries"><div><dt>Context</dt><dd>A completed image build can still be followed by a connection or startup failure.</dd></div><div><dt>Change</dt><dd>I tagged images by commit SHA, pushed to GHCR and loaded settings on EC2. After deployment I checked Actuator health and captured container state and logs on failure.</dd></div><div><dt>Evidence</dt><dd>The November 1, 2026 run reached the registry but stopped at EC2 SSH. I could not verify a successful recovery by the snapshot date.</dd></div></dl>
+ <div class="refs"><a href="https://github.com/Beach-complex/Beach_complex/pull/209">PR #209<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/pull/216">PR #216<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/actions/runs/35329635508">09.18 · Success<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/actions/runs/41298701025">11.01 · Failure<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </article>
+ </div>
+ <div class="extra"><b>Collecting conditions</b> I separated observations from the current state used for reads. Collection continues at other stations when one station does not respond. <a href="https://github.com/Beach-complex/Beach_complex/pull/96">PR #96<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </div>
+ <div class="folio"><span>박재홍 · Backend Engineer</span><a href="https://github.com/PHJ2000">github.com/PHJ2000<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><b>03 / 04</b></div>
+ </section><section class="sheet sheet-4">
+ <div class="mast"><strong>PHJ2000</strong><span>CONTRIBUTIONS</span><span>2026.12.12 · KST</span></div>
+ <div class="paper-body">
+ <h2>Public contributions</h2>
+ <p>110 PRs merged across 79 external repositories. Checks below are from my PR notes.</p>
+ <div class="paper-oss"><article>
+ <a href="https://github.com/networknt/json-schema-validator" class="repo">networknt/json-schema-validator<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a>
+ <code>9007199254740993 % 2</code>
+ <h3>Keeping large integers exact</h3>
+ <p>Rounding through a double made 9007199254740993 appear even. I preserved integer and BigDecimal values in multipleOf checks. Digits lost by the reader cannot be recovered.</p>
+ <p class="verify">138 regression cases on master and 136 on 2.x passed</p>
+ <div class="refs"><a href="https://github.com/networknt/json-schema-validator/pull/1290">PR #1290<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/networknt/json-schema-validator/pull/1291">PR #1291<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </article>
+<article>
+ <a href="https://github.com/RoaringBitmap/RoaringBitmap" class="repo">RoaringBitmap/RoaringBitmap<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a>
+ <code>Roaring64Bitmap.remove()</code>
+ <h3>A broken round trip after removal</h3>
+ <p>Removing a value could replace a bitmap container with an array while leaving a stale reference behind. I retained the replacement so portable serialization round-trips correctly.</p>
+ <p class="verify">Reproduced the transition with three high keys</p>
+ <div class="refs"><a href="https://github.com/RoaringBitmap/RoaringBitmap/pull/853">PR #853<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </article>
+<article>
+ <a href="https://github.com/javaparser/javaparser" class="repo">javaparser/javaparser<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a>
+ <code>- -x   ≠   --x</code>
+ <h3>Preserving unary operator boundaries</h3>
+ <p>Two unary minus signs could become a decrement. I fixed token boundaries in three printers while preserving existing increment and decrement operators.</p>
+ <p class="verify">22 of 33 regressions failed before the fix. All 33 passed after it.</p>
+ <div class="refs"><a href="https://github.com/javaparser/javaparser/pull/5151">PR #5151<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </article>
+<article>
+ <a href="https://github.com/jdbc-observations/datasource-proxy" class="repo">jdbc-observations/datasource-proxy<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a>
+ <code>NUL   →   \u0000</code>
+ <h3>Valid JSON logs for control characters</h3>
+ <p>Control characters in SQL broke JSON logs. I retained short escapes and used Unicode escapes for the remaining characters below U+0020.</p>
+ <p class="verify">533 tests passed on Java 8. JSON parsing recovered the original SQL.</p>
+ <div class="refs"><a href="https://github.com/jdbc-observations/datasource-proxy/pull/135">PR #135<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </article></div>
+ <p class="fine">These are merged public pull requests authored by PHJ2000. The external count excludes personal repositories, both service teams, a study group and a workshop. Separate ports of the same change count as separate PRs.</p>
+ <div class="closing"><strong>PHJ2000</strong> <a class="email" data-mail data-address hidden></a> <a href="https://github.com/PHJ2000">GitHub<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </div>
+ <div class="folio"><span>박재홍 · Backend Engineer</span><a href="https://github.com/PHJ2000">github.com/PHJ2000<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><b>04 / 04</b></div>
+ </section></div></main>
+<footer><div class="wrap">
+ <div><h2>박재홍 · Backend Engineer</h2><div class="contacts"><a class="email" data-mail data-address hidden></a><a href="https://github.com/PHJ2000">GitHub<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div></div>
+ <a class="button solid" href="portfolio-en.pdf" download><svg aria-hidden="true" viewBox="0 0 18 18" width="17" height="17"><path d="M9 2v10m-4-4 4 4 4-4M3 13v3h12v-3"/></svg> Portfolio PDF</a>
+ <a href="#top" class="to-top">Back to top ↑</a>
+</div></footer>
+<div id="notice" role="status"></div>
+
+</body>
+</html>

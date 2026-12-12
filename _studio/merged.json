@@ -1,0 +1,1799 @@
+{
+  "through": "2026-12-12",
+  "records": [
+    {
+      "repo": "apache/seatunnel",
+      "id": 13069,
+      "heading": "[Improve][Connector-V2][MaxCompute] Validate nonblank sink endpoint",
+      "merged": "2026-12-11T15:22:20Z"
+    },
+    {
+      "repo": "srikanth-lingala/zip4j",
+      "id": 593,
+      "heading": "Reject header buffers larger than the split length",
+      "merged": "2026-12-08T22:54:17Z"
+    },
+    {
+      "repo": "TooTallNate/Java-WebSocket",
+      "id": 1513,
+      "heading": "Decode frames from sliced, direct and read-only buffers",
+      "merged": "2026-12-05T00:44:39Z"
+    },
+    {
+      "repo": "mozilla/rhino",
+      "id": 2527,
+      "heading": "Fix Symbol result display in the shell",
+      "merged": "2026-12-03T06:09:53Z"
+    },
+    {
+      "repo": "snad-space/coniferest",
+      "id": 416,
+      "heading": "Add zero and random initial weights to AADForest",
+      "merged": "2026-11-28T14:51:09Z"
+    },
+    {
+      "repo": "ical4j/ical4j",
+      "id": 966,
+      "heading": "Preserve explicit non-TEXT values in Encodable properties",
+      "merged": "2026-11-27T10:52:05Z"
+    },
+    {
+      "repo": "awaitility/awaitility",
+      "id": 317,
+      "heading": "Add bounded exponential backoff poll interval",
+      "merged": "2026-11-27T07:59:34Z"
+    },
+    {
+      "repo": "jenetics/jpx",
+      "id": 197,
+      "heading": "Count duplicate elements when comparing link lists",
+      "merged": "2026-11-23T17:56:12Z"
+    },
+    {
+      "repo": "dhatim/fastexcel",
+      "id": 636,
+      "heading": "Escape data-validation error titles and messages",
+      "merged": "2026-11-22T19:29:01Z"
+    },
+    {
+      "repo": "dhatim/fastexcel",
+      "id": 649,
+      "heading": "Reject invalid shared string and formula references",
+      "merged": "2026-11-22T19:25:42Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 278,
+      "heading": "GH-269 refactor: 쇼핑몰 상품 API 응답 변환을 수집기에서 분리",
+      "merged": "2026-11-20T09:58:07Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 277,
+      "heading": "GH-268 refactor: 홈과 알림 API의 알림 노출 기준 통합",
+      "merged": "2026-11-20T08:39:11Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 276,
+      "heading": "chore: QA 대기 서버 종료 신호와 포트 종료 시각 기록",
+      "merged": "2026-11-20T07:56:11Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 275,
+      "heading": "fix: QA 배포에서 대용량 JAR를 복사 없이 교체",
+      "merged": "2026-11-20T07:26:02Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 273,
+      "heading": "fix: QA 배포에서 Caddy 내부 확인과 공개 HTTPS 확인 분리",
+      "merged": "2026-11-20T05:56:54Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 272,
+      "heading": "fix: Caddy 전환 직후 QA HTTPS 헬스 체크 재시도",
+      "merged": "2026-11-20T05:27:29Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 271,
+      "heading": "GH-267 fix: 상품 수집 브라우저 폴백 중복 호출 방지",
+      "merged": "2026-11-20T03:32:17Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 270,
+      "heading": "GH-266 fix: 위시리스트 URL 동시 수정 충돌을 409로 처리",
+      "merged": "2026-11-20T03:32:02Z"
+    },
+    {
+      "repo": "awaitility/awaitility",
+      "id": 316,
+      "heading": "Preserve minimum wait and hold durations when awaiting forever",
+      "merged": "2026-11-19T13:27:49Z"
+    },
+    {
+      "repo": "tdebatty/java-string-similarity",
+      "id": 69,
+      "heading": "Apply insertion and deletion weights to empty strings",
+      "merged": "2026-11-18T11:06:14Z"
+    },
+    {
+      "repo": "mangstadt/biweekly",
+      "id": 138,
+      "heading": "Resolve custom VTIMEZONE offsets when parsing and formatting",
+      "merged": "2026-11-14T13:59:16Z"
+    },
+    {
+      "repo": "marschall/memoryfilesystem",
+      "id": 168,
+      "heading": "Support named FileStore space attributes",
+      "merged": "2026-11-11T06:24:12Z"
+    },
+    {
+      "repo": "ical4j/ical4j",
+      "id": 954,
+      "heading": "Preserve hashCode equality for calendar date queries",
+      "merged": "2026-11-07T05:21:26Z"
+    },
+    {
+      "repo": "mangstadt/biweekly",
+      "id": 135,
+      "heading": "Honor Map.Entry equality for multimap iterator entries",
+      "merged": "2026-11-03T17:51:22Z"
+    },
+    {
+      "repo": "cbeust/jcommander",
+      "id": 619,
+      "heading": "Populate new collections before invoking parameter setters",
+      "merged": "2026-11-02T17:07:40Z"
+    },
+    {
+      "repo": "cbeust/jcommander",
+      "id": 617,
+      "heading": "Match complete option names in environment defaults",
+      "merged": "2026-11-02T16:56:17Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 271,
+      "heading": "[feat] 인증 이메일 작업 영속화 및 재시작·다중 서버 재시도 복구",
+      "merged": "2026-11-01T10:43:01Z"
+    },
+    {
+      "repo": "jline/jline3",
+      "id": 2340,
+      "heading": "[3.x] Backport signal-character echo handling",
+      "merged": "2026-10-31T20:22:38Z"
+    },
+    {
+      "repo": "jline/jline3",
+      "id": 2336,
+      "heading": "fix: honor echo flags for line discipline signal characters",
+      "merged": "2026-10-31T16:39:18Z"
+    },
+    {
+      "repo": "logfellow/logstash-logback-encoder",
+      "id": 1130,
+      "heading": "Handle small stack trace limits and empty separators",
+      "merged": "2026-10-30T23:08:53Z"
+    },
+    {
+      "repo": "redisson/redisson",
+      "id": 7405,
+      "heading": "Fix reads and value removals on empty sublists",
+      "merged": "2026-10-29T09:45:52Z"
+    },
+    {
+      "repo": "wiremock/wiremock",
+      "id": 3637,
+      "heading": "Return helper errors for out-of-range arrayRemove positions",
+      "merged": "2026-10-29T09:05:33Z"
+    },
+    {
+      "repo": "jgrapht/jgrapht",
+      "id": 1405,
+      "heading": "Make concurrent graph removal tests atomic at the cutoff",
+      "merged": "2026-10-28T05:28:07Z"
+    },
+    {
+      "repo": "jgrapht/jgrapht",
+      "id": 1404,
+      "heading": "Report edge weights for maximum cardinality matchings",
+      "merged": "2026-10-28T05:27:06Z"
+    },
+    {
+      "repo": "jgrapht/jgrapht",
+      "id": 1403,
+      "heading": "Preserve fractional demands when validating spanning tree capacity",
+      "merged": "2026-10-28T05:26:18Z"
+    },
+    {
+      "repo": "jgrapht/jgrapht",
+      "id": 1402,
+      "heading": "Refresh vertex identifiers for each DOT export",
+      "merged": "2026-10-28T05:25:20Z"
+    },
+    {
+      "repo": "jgrapht/jgrapht",
+      "id": 1401,
+      "heading": "Read single-record CSV graphs and unterminated final records",
+      "merged": "2026-10-28T05:24:28Z"
+    },
+    {
+      "repo": "jgrapht/jgrapht",
+      "id": 1400,
+      "heading": "Honor custom arc costs in capacity scaling minimum cost flow",
+      "merged": "2026-10-28T05:23:22Z"
+    },
+    {
+      "repo": "commonmark/commonmark-java",
+      "id": 468,
+      "heading": "Preserve literal ampersands in Markdown links and images",
+      "merged": "2026-10-27T10:07:34Z"
+    },
+    {
+      "repo": "carrotsearch/hppc",
+      "id": 266,
+      "heading": "Fix BitSet logical length after getAndSet and flipAndGet",
+      "merged": "2026-10-27T09:13:03Z"
+    },
+    {
+      "repo": "jdereg/json-io",
+      "id": 439,
+      "heading": "Reject empty fractions before exponents in strict JSON",
+      "merged": "2026-10-27T08:59:45Z"
+    },
+    {
+      "repo": "xerial/sqlite-jdbc",
+      "id": 1486,
+      "heading": "fix: preserve SQL null bindings for null streams",
+      "merged": "2026-10-27T06:06:57Z"
+    },
+    {
+      "repo": "mvel/mvel",
+      "id": 467,
+      "heading": "Skip empty statement separators in the interpreter",
+      "merged": "2026-10-27T01:48:41Z"
+    },
+    {
+      "repo": "PebbleTemplates/pebble",
+      "id": 848,
+      "heading": "Allow named arguments when calling imported macros",
+      "merged": "2026-10-26T16:51:19Z"
+    },
+    {
+      "repo": "spring-projects/spring-integration",
+      "id": 11554,
+      "heading": "GH-11538: Deprecate the Paho-based MQTT module",
+      "merged": "2026-10-26T16:25:44Z"
+    },
+    {
+      "repo": "bucket4j/bucket4j",
+      "id": 644,
+      "heading": "Round refill-based expiration up to whole milliseconds",
+      "merged": "2026-10-26T11:30:37Z"
+    },
+    {
+      "repo": "f4b6a3/uuid-creator",
+      "id": 111,
+      "heading": "Validate UUID URN prefixes consistently when recognizing and decoding",
+      "merged": "2026-10-25T21:52:33Z"
+    },
+    {
+      "repo": "f4b6a3/ksuid-creator",
+      "id": 18,
+      "heading": "Reject non-base62 Unicode characters without array access errors",
+      "merged": "2026-10-25T21:38:53Z"
+    },
+    {
+      "repo": "marschall/memoryfilesystem",
+      "id": 167,
+      "heading": "Handle non-positive skips and truncation past the stream position",
+      "merged": "2026-10-24T11:29:57Z"
+    },
+    {
+      "repo": "dnsjava/dnsjava",
+      "id": 425,
+      "heading": "Include Other Data in BADTIME response signatures",
+      "merged": "2026-10-24T10:17:17Z"
+    },
+    {
+      "repo": "FasterXML/jackson-datatypes-collections",
+      "id": 275,
+      "heading": "Preserve Object values when serializing explicitly typed Guava maps and caches",
+      "merged": "2026-10-24T00:29:21Z"
+    },
+    {
+      "repo": "FasterXML/jackson-datatypes-collections",
+      "id": 276,
+      "heading": "Support polymorphic reading/writing of Guava immutable primitive arrays",
+      "merged": "2026-10-23T23:54:00Z"
+    },
+    {
+      "repo": "fast-pack/JavaFastPFOR",
+      "id": 73,
+      "heading": "Fix byte decoder input positions for nonzero offsets",
+      "merged": "2026-10-23T20:29:30Z"
+    },
+    {
+      "repo": "FasterXML/jackson-datatypes-collections",
+      "id": 277,
+      "heading": "Support default typing for Guava RangeSet values",
+      "merged": "2026-10-23T18:46:20Z"
+    },
+    {
+      "repo": "ReactiveX/RxJava",
+      "id": 8337,
+      "heading": "4.x: Fix Streamable range traversal starts and maximum endpoints",
+      "merged": "2026-10-23T13:14:37Z"
+    },
+    {
+      "repo": "airlift/slice",
+      "id": 200,
+      "heading": "Allow InputStreamSliceInput positions beyond 2 GB",
+      "merged": "2026-10-23T12:45:49Z"
+    },
+    {
+      "repo": "smallrye/smallrye-common",
+      "id": 623,
+      "heading": "Honor zero-length reads and negative skips in MemoryInputStream",
+      "merged": "2026-10-23T12:14:23Z"
+    },
+    {
+      "repo": "datafaker-net/datafaker",
+      "id": 1942,
+      "heading": "Honor inclusive upper bounds in RandomService.nextInt",
+      "merged": "2026-10-23T11:01:41Z"
+    },
+    {
+      "repo": "chocoteam/choco-solver",
+      "id": 1266,
+      "heading": "Validate one-word bit set writes with exclusive range ends",
+      "merged": "2026-10-23T09:20:05Z"
+    },
+    {
+      "repo": "making/yavi",
+      "id": 528,
+      "heading": "Preserve violated values when overriding ViolationMessage",
+      "merged": "2026-10-23T03:46:10Z"
+    },
+    {
+      "repo": "FasterXML/jackson-datatypes-collections",
+      "id": 278,
+      "heading": "Use the `HashCode` deserializer for implementation subtypes",
+      "merged": "2026-10-23T03:27:31Z"
+    },
+    {
+      "repo": "FasterXML/jackson-datatypes-collections",
+      "id": 279,
+      "heading": "Preserve PStack element order when deserializing JSON arrays",
+      "merged": "2026-10-23T02:22:33Z"
+    },
+    {
+      "repo": "oshi/oshi",
+      "id": 3837,
+      "heading": "Reject IPv4 components before compressed IPv6 groups",
+      "merged": "2026-10-22T21:39:52Z"
+    },
+    {
+      "repo": "luben/zstd-jni",
+      "id": 429,
+      "heading": "Reject read-only buffer decompression targets",
+      "merged": "2026-10-22T20:23:09Z"
+    },
+    {
+      "repo": "samskivert/jmustache",
+      "id": 221,
+      "heading": "Avoid excess partial indentation around nested standalone sections",
+      "merged": "2026-10-22T18:34:06Z"
+    },
+    {
+      "repo": "jline/jline3",
+      "id": 2337,
+      "heading": "fix: honor buffer ranges and cached EOF in nonblocking readers",
+      "merged": "2026-10-22T15:44:42Z"
+    },
+    {
+      "repo": "jline/jline3",
+      "id": 2334,
+      "heading": "fix: clear tail tips when setTailTip receives null",
+      "merged": "2026-10-22T13:59:55Z"
+    },
+    {
+      "repo": "jline/jline3",
+      "id": 2335,
+      "heading": "fix: preserve incremental search prompts with autosuggestions",
+      "merged": "2026-10-22T13:58:15Z"
+    },
+    {
+      "repo": "EsotericSoftware/kryo",
+      "id": 1538,
+      "heading": "Prevent Input.available from overflowing with large streams",
+      "merged": "2026-10-22T11:51:00Z"
+    },
+    {
+      "repo": "zeroturnaround/zt-exec",
+      "id": 142,
+      "heading": "Flush both tee destinations when the first flush fails",
+      "merged": "2026-10-22T11:48:42Z"
+    },
+    {
+      "repo": "jOOQ/jOOX",
+      "id": 220,
+      "heading": "[#167] Create missing parent directories when writing files",
+      "merged": "2026-10-22T09:36:31Z"
+    },
+    {
+      "repo": "modelmapper/modelmapper",
+      "id": 791,
+      "heading": "Fix XMLGregorianCalendar subtype conversion",
+      "merged": "2026-10-22T01:54:22Z"
+    },
+    {
+      "repo": "unitsofmeasurement/indriya",
+      "id": 455,
+      "heading": "Handle negative exponents in RationalNumber.pow",
+      "merged": "2026-10-20T11:37:50Z"
+    },
+    {
+      "repo": "hrldcpr/pcollections",
+      "id": 127,
+      "heading": "Fix bag hash codes for null elements",
+      "merged": "2026-10-20T02:12:59Z"
+    },
+    {
+      "repo": "networknt/json-schema-validator",
+      "id": 1330,
+      "heading": "[2.x] Improve multipleOf divisor messages and handle non-finite divisors",
+      "merged": "2026-10-19T02:02:54Z"
+    },
+    {
+      "repo": "networknt/json-schema-validator",
+      "id": 1329,
+      "heading": "Use plain notation for short multipleOf divisors in error messages",
+      "merged": "2026-10-19T02:02:50Z"
+    },
+    {
+      "repo": "palantir/javapoet",
+      "id": 533,
+      "heading": "Avoid identifier collisions from ignorable characters",
+      "merged": "2026-10-18T00:53:08Z"
+    },
+    {
+      "repo": "jknack/handlebars.java",
+      "id": 1192,
+      "heading": "Preserve precision when comparing numbers of the same type",
+      "merged": "2026-10-16T12:35:15Z"
+    },
+    {
+      "repo": "JCTools/JCTools",
+      "id": 431,
+      "heading": "Fix next() on exhausted NonBlockingSetInt iterators",
+      "merged": "2026-10-16T12:09:04Z"
+    },
+    {
+      "repo": "jOOQ/jOOL",
+      "id": 406,
+      "heading": "Handle very small positive percentiles",
+      "merged": "2026-10-15T15:15:57Z"
+    },
+    {
+      "repo": "repowise-dev/repowise",
+      "id": 3848,
+      "heading": "fix(health): count declared parameters across languages",
+      "merged": "2026-10-15T12:05:41Z"
+    },
+    {
+      "repo": "jOOQ/jOOX",
+      "id": 194,
+      "heading": "Fix #166: Handle empty transformation results",
+      "merged": "2026-10-15T11:06:48Z"
+    },
+    {
+      "repo": "jOOQ/jOOU",
+      "id": 27,
+      "heading": "Reject out-of-range unsigned long strings",
+      "merged": "2026-10-14T08:51:25Z"
+    },
+    {
+      "repo": "networknt/json-schema-validator",
+      "id": 1291,
+      "heading": "[2.x] Preserve exact multipleOf operands",
+      "merged": "2026-10-13T17:00:46Z"
+    },
+    {
+      "repo": "networknt/json-schema-validator",
+      "id": 1290,
+      "heading": "Preserve exact multipleOf operands",
+      "merged": "2026-10-13T17:00:41Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 265,
+      "heading": "[docs] README 재구성 및 로컬 개발 가이드 분리",
+      "merged": "2026-10-13T15:43:47Z"
+    },
+    {
+      "repo": "javers/javers",
+      "id": 1501,
+      "heading": "Preserve SQL Timestamp nanoseconds in JSON",
+      "merged": "2026-10-12T20:36:13Z"
+    },
+    {
+      "repo": "jOOQ/jOOR",
+      "id": 131,
+      "heading": "Handle null values in Reflect.equals and hashCode",
+      "merged": "2026-10-12T10:04:28Z"
+    },
+    {
+      "repo": "networknt/json-schema-validator",
+      "id": 1298,
+      "heading": "[2.x] Fix uniqueItems validation for non-array inputs",
+      "merged": "2026-10-12T03:07:10Z"
+    },
+    {
+      "repo": "networknt/json-schema-validator",
+      "id": 1297,
+      "heading": "Fix uniqueItems validation for non-array inputs",
+      "merged": "2026-10-12T03:02:14Z"
+    },
+    {
+      "repo": "aeron-io/agrona",
+      "id": 380,
+      "heading": "Fix IntArrayList operations with different null values",
+      "merged": "2026-10-11T18:48:14Z"
+    },
+    {
+      "repo": "stleary/JSON-java",
+      "id": 1087,
+      "heading": "Fix Property enumeration without local entries",
+      "merged": "2026-10-11T13:33:39Z"
+    },
+    {
+      "repo": "vavr-io/vavr",
+      "id": 3358,
+      "heading": "Preserve priority order in PriorityQueue.distinctBy",
+      "merged": "2026-10-10T15:28:52Z"
+    },
+    {
+      "repo": "java-diff-utils/java-diff-utils",
+      "id": 238,
+      "heading": "Track line-count changes when applying fuzzy patches",
+      "merged": "2026-10-09T22:47:21Z"
+    },
+    {
+      "repo": "jgrapht/jgrapht",
+      "id": 1391,
+      "heading": "Preserve shortest-path edges in Kou-Markowsky-Berman Steiner trees",
+      "merged": "2026-10-09T21:25:57Z"
+    },
+    {
+      "repo": "jhalterman/typetools",
+      "id": 88,
+      "heading": "Compare reified parameterized types structurally",
+      "merged": "2026-10-09T20:44:08Z"
+    },
+    {
+      "repo": "JSQLParser/JSqlParser",
+      "id": 2757,
+      "heading": "fix: deparse casts to single-field row types",
+      "merged": "2026-10-09T14:32:00Z"
+    },
+    {
+      "repo": "FasterXML/java-classmate",
+      "id": 126,
+      "heading": "Include array element types in equality and hashing",
+      "merged": "2026-10-08T15:55:59Z"
+    },
+    {
+      "repo": "knowm/XChart",
+      "id": 1035,
+      "heading": "Allow tick spacing hints per Y-axis group",
+      "merged": "2026-10-08T09:28:56Z"
+    },
+    {
+      "repo": "javaparser/javaparser",
+      "id": 5151,
+      "heading": "Preserve unary operator token boundaries in all printers",
+      "merged": "2026-10-07T20:41:50Z"
+    },
+    {
+      "repo": "knowm/XChart",
+      "id": 1033,
+      "heading": "Accept null-free immutable lists in box charts",
+      "merged": "2026-10-07T11:42:28Z"
+    },
+    {
+      "repo": "ethlo/itu",
+      "id": 70,
+      "heading": "Detect leap seconds across UTC offset date boundaries",
+      "merged": "2026-10-07T07:34:06Z"
+    },
+    {
+      "repo": "modelmapper/modelmapper",
+      "id": 789,
+      "heading": "Preserve large floating-point values when converting to BigInteger",
+      "merged": "2026-10-07T00:27:18Z"
+    },
+    {
+      "repo": "albfernandez/juniversalchardet",
+      "id": 73,
+      "heading": "Return unsigned values from EncodingDetectorInputStream.read()",
+      "merged": "2026-10-06T18:48:48Z"
+    },
+    {
+      "repo": "mangstadt/ez-vcard",
+      "id": 165,
+      "heading": "Disable grouping separators in vCard floating-point values",
+      "merged": "2026-10-06T17:03:28Z"
+    },
+    {
+      "repo": "fathzer/javaluator",
+      "id": 16,
+      "heading": "Preserve large finite values when rounding",
+      "merged": "2026-10-06T16:09:05Z"
+    },
+    {
+      "repo": "jline/jline3",
+      "id": 2305,
+      "heading": "fix: recompute tab position after truncation",
+      "merged": "2026-10-06T08:41:55Z"
+    },
+    {
+      "repo": "semver4j/semver4j",
+      "id": 478,
+      "heading": "Fix upper bounds for zero-major partial caret ranges",
+      "merged": "2026-10-06T05:42:46Z"
+    },
+    {
+      "repo": "jdbc-observations/datasource-proxy",
+      "id": 135,
+      "heading": "Escape remaining control characters in JSON query logs",
+      "merged": "2026-10-06T05:15:59Z"
+    },
+    {
+      "repo": "haraldk/TwelveMonkeys",
+      "id": 1356,
+      "heading": "Fix CompoundReader reset across reader boundaries",
+      "merged": "2026-10-05T18:41:50Z"
+    },
+    {
+      "repo": "tinylog-org/tinylog",
+      "id": 935,
+      "heading": "Handle a closing escape tick at the end of a message",
+      "merged": "2026-10-05T17:08:56Z"
+    },
+    {
+      "repo": "optimatika/ojAlgo",
+      "id": 695,
+      "heading": "Preserve milliseconds when converting offset and zoned date-times",
+      "merged": "2026-10-05T17:00:01Z"
+    },
+    {
+      "repo": "amaembo/streamex",
+      "id": 288,
+      "heading": "Avoid intermediate overflow when splitting combination streams",
+      "merged": "2026-10-05T16:38:19Z"
+    },
+    {
+      "repo": "vigna/dsiutils",
+      "id": 10,
+      "heading": "Reject negative skips before changing reader state",
+      "merged": "2026-10-05T16:34:32Z"
+    },
+    {
+      "repo": "JOML-CI/JOML",
+      "id": 428,
+      "heading": "Fix integer overflow in gridDistance",
+      "merged": "2026-10-05T16:05:31Z"
+    },
+    {
+      "repo": "lukas-krecan/JsonUnit",
+      "id": 1206,
+      "heading": "Preserve shared matches in unordered array comparisons",
+      "merged": "2026-10-05T15:39:49Z"
+    },
+    {
+      "repo": "RoaringBitmap/RoaringBitmap",
+      "id": 853,
+      "heading": "Preserve replacement containers in Roaring64Bitmap.remove",
+      "merged": "2026-10-05T12:18:50Z"
+    },
+    {
+      "repo": "making/yavi",
+      "id": 519,
+      "heading": "Preserve set membership semantics in containsAll constraints",
+      "merged": "2026-10-05T02:42:49Z"
+    },
+    {
+      "repo": "Sekelenao/Flinkboot",
+      "id": 267,
+      "heading": "#237: fix(core): reject exponential backoff multiplier equal to one",
+      "merged": "2026-10-04T18:20:00Z"
+    },
+    {
+      "repo": "Sekelenao/Flinkboot",
+      "id": 266,
+      "heading": "#243: docs(core): add execution package info",
+      "merged": "2026-10-04T18:17:52Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 264,
+      "heading": "[feat] Loki·Alloy 로그 파이프라인 및 Grafana logs↔Trace 연결 (4/4)",
+      "merged": "2026-10-01T13:14:03Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 256,
+      "heading": "[chore] Jira 연동 제거 및 줄바꿈 정책 통일",
+      "merged": "2026-09-15T01:52:03Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 262,
+      "heading": "Refactor: 소셜 게시물 명령·조회·생성 경계 분리",
+      "merged": "2026-09-08T04:43:22Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 261,
+      "heading": "[refactor] job 등록·조회 저장 경계 분리",
+      "merged": "2026-09-07T15:37:00Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 260,
+      "heading": "[refactor] 백엔드 책임 경계 분리 및 트랜잭션·작업 소유권 보호",
+      "merged": "2026-09-07T14:28:55Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 246,
+      "heading": "[feat] PB-122 TRACE-4 Scheduler Trace 구축",
+      "merged": "2026-09-07T05:11:26Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 250,
+      "heading": "[fix] #249 Backend CD GHCR 인증 복구",
+      "merged": "2026-09-02T04:14:48Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 244,
+      "heading": "[feat] PB-121 TRACE-3 (2/2) SMTP 시도별 Trace 계측",
+      "merged": "2026-08-31T16:13:16Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 243,
+      "heading": "[feat] PB-121 TRACE-3 (1/2) 비동기 이메일 Trace 컨텍스트",
+      "merged": "2026-08-25T07:10:00Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 237,
+      "heading": "[feat] PB-117 TRACE-1 (2/2) HTTP ingress Trace 계약",
+      "merged": "2026-08-21T08:25:22Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 236,
+      "heading": "[feat] PB-117 TRACE-1 (1/2) 공통 Trace 기반 구성",
+      "merged": "2026-08-14T22:29:54Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 257,
+      "heading": "[chore] NF-116 프로덕션 개발 표면 및 소셜 이미지 URL 보안 강화",
+      "merged": "2026-08-12T17:36:43Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 255,
+      "heading": "[chore] NF-115 프로덕션 reviewer-token 기본 비활성화",
+      "merged": "2026-08-12T16:33:50Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 253,
+      "heading": "[chore] NF-114 API 폭주 및 인증 요청 제한 추가",
+      "merged": "2026-08-05T17:07:23Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 251,
+      "heading": "[chore] NF-113 QA 진입 경로 및 자동 스캐너 차단 강화",
+      "merged": "2026-08-05T15:02:01Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 249,
+      "heading": "[fix] NF-112 위시리스트 사용자 검증 중복 조회 최적화",
+      "merged": "2026-07-31T14:47:56Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 246,
+      "heading": "[fix] NF-109 마이페이지 게시글·투표 목록 N+1 쿼리 최적화",
+      "merged": "2026-07-29T17:05:55Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 243,
+      "heading": "[fix] NF-108 쇼핑 가져오기 빈 큐 폴링 최적화",
+      "merged": "2026-07-29T17:00:12Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 239,
+      "heading": "[chore] NF-106 QA 배포 파일 자동 정리 및 JVM 힙 확장",
+      "merged": "2026-07-16T08:33:34Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 237,
+      "heading": "[chore] NF-105 쇼핑 가져오기 워커 상한 16개 확장",
+      "merged": "2026-07-16T08:00:51Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 235,
+      "heading": "[feat] NF-104 동기 쇼핑 가져오기 비동기 큐 내부 연동",
+      "merged": "2026-07-16T07:38:40Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 233,
+      "heading": "[fix] NF-103 기회비용 가격 근접 항목 우선 선택",
+      "merged": "2026-07-16T06:12:15Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 231,
+      "heading": "chore: 저장소에 추가된 AGENTS.md 제거",
+      "merged": "2026-07-15T18:14:34Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 230,
+      "heading": "[chore] NF-102 올리브영 요청 간격 원복 및 작업 권한 경계 명시",
+      "merged": "2026-07-15T17:51:53Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 228,
+      "heading": "[fix] NF-101 올리브영 크롤링 시작 간격 적용",
+      "merged": "2026-07-15T17:31:40Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 226,
+      "heading": "[fix] NF-100 QA standby 관리 포트 충돌 복구",
+      "merged": "2026-07-15T16:51:35Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 224,
+      "heading": "NF-99 Feature: 쇼핑 가져오기 요청 병합·단기 캐시·운영 지표",
+      "merged": "2026-07-15T16:35:30Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 222,
+      "heading": "NF-98 Chore: 쇼핑 가져오기 사용자별 활성 작업 1건 제한",
+      "merged": "2026-07-15T15:39:08Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 216,
+      "heading": "[fix] NF-95 웹 데모 reviewer 로그인 403 수정",
+      "merged": "2026-07-15T06:53:13Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 214,
+      "heading": "[fix] NF-94 Android 에이블리 공유 URL 상품 ID 정규화 보완",
+      "merged": "2026-07-14T22:03:23Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 212,
+      "heading": "[chore] NF-93 상품 링크 가져오기 결과 추적 로그 보강",
+      "merged": "2026-07-14T21:26:30Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 210,
+      "heading": "[fix] NF-92 에이블리 GCP 상품 API 폴백 추가",
+      "merged": "2026-07-14T20:18:43Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 208,
+      "heading": "[fix] NF-91 29CM·에이블리 현재가 추출 보완",
+      "merged": "2026-07-14T19:53:29Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 206,
+      "heading": "[fix] NF-90 지그재그 단축 공유 링크 현재가·이미지 추출 보완",
+      "merged": "2026-07-14T19:19:29Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 204,
+      "heading": "[fix] NF-89 지그재그 현재 판매가·대표 이미지 추출 보완",
+      "merged": "2026-07-14T18:56:27Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 202,
+      "heading": "[fix] NF-88 앱 공유 쇼핑 링크 가격·이미지 정확성 보완",
+      "merged": "2026-07-14T17:51:07Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 200,
+      "heading": "[feat] NF-87 쇼핑 링크 워커 및 상품 정확성 보강",
+      "merged": "2026-07-14T15:57:37Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 197,
+      "heading": "[fix] NF-86 reviewer-token CORS 허용 헤더 보완",
+      "merged": "2026-07-14T09:49:14Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 198,
+      "heading": "[fix] NF-84 Chromium 종료 후 서버 지표 수집 유지",
+      "merged": "2026-07-14T09:27:33Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 195,
+      "heading": "[test] NF-84 토큰 없는 QA 부하 테스트 자동화",
+      "merged": "2026-07-14T08:31:37Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 194,
+      "heading": "[test] NF-84 쇼핑 링크 비동기 전후 부하 테스트 도구",
+      "merged": "2026-07-14T05:46:54Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 193,
+      "heading": "[test] NF-85 쇼핑 링크 비동기 워커 통합 테스트 격리",
+      "merged": "2026-07-14T04:04:45Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 191,
+      "heading": "[feat] NF-83 쇼핑 링크 비동기 작업 큐 도입",
+      "merged": "2026-07-14T03:34:08Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 188,
+      "heading": "[fix] NF-82 쇼핑 링크 필수 메타데이터 정확성 보완",
+      "merged": "2026-07-14T01:55:05Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 186,
+      "heading": "NF-81 웹 CORS 및 OAuth 콜백 설정 보완",
+      "merged": "2026-07-13T05:25:15Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 184,
+      "heading": "[feat] NF-80 기회비용 계산 API 추가",
+      "merged": "2026-07-13T05:24:13Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 182,
+      "heading": "[fix] NF-79 월 예산 자동 승계 보장",
+      "merged": "2026-07-10T02:20:41Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 180,
+      "heading": "[fix] NF-78 직접 입력 위시 상품 중복 저장 허용",
+      "merged": "2026-07-10T00:14:36Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 176,
+      "heading": "[chore] NF-76 비공개 테스트 보안 차단선 보강",
+      "merged": "2026-07-10T00:13:55Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 168,
+      "heading": "NF-72 Fix: 머지 후 기술 리뷰 후속 보완",
+      "merged": "2026-07-09T07:46:01Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 178,
+      "heading": "[fix] NF-77 지그재그/번개장터 브릿지 쇼핑 링크 가져오기 보완",
+      "merged": "2026-06-30T09:45:20Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 174,
+      "heading": "[chore] NF-75 QA 배포 8081 스탠바이 절차 전환",
+      "merged": "2026-06-27T03:34:06Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 170,
+      "heading": "NF-73 알림 전체 읽음 처리 API 추가",
+      "merged": "2026-06-23T07:07:01Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 166,
+      "heading": "NF-71 Docs: FCM 서버 운영 설정 문서화",
+      "merged": "2026-06-11T08:13:19Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 164,
+      "heading": "[chore] NF-69 Firebase 서비스 계정 gitignore 범위 확장",
+      "merged": "2026-06-11T04:32:02Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 162,
+      "heading": "[fix] NF-70 카카오 로그인 미설정 동의항목 요청 제거",
+      "merged": "2026-06-10T06:31:29Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 160,
+      "heading": "[fix] NF-69 홈 말풍선 BE 계약 보완",
+      "merged": "2026-06-10T06:07:28Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 158,
+      "heading": "[fix] NF-68 test1 QA 백엔드 단독 수정 항목 보완",
+      "merged": "2026-06-10T04:33:19Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 156,
+      "heading": "[feat] NF-67 기획 알림 발송 조건 연결",
+      "merged": "2026-06-10T03:02:10Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 154,
+      "heading": "[feat] NF-66 CBT 서버 대응 기반 추가",
+      "merged": "2026-06-08T14:15:19Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 152,
+      "heading": "[feat] NF-65 신고/차단 모더레이션 처리 추가",
+      "merged": "2026-06-08T08:35:04Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 150,
+      "heading": "[chore] NF-64 QA 배포 상태 확인 sudo 제거",
+      "merged": "2026-06-07T06:13:54Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 148,
+      "heading": "[chore] NF-64 QA 배포 재시작 sudo 비대화 모드 적용",
+      "merged": "2026-06-07T05:46:14Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 146,
+      "heading": "[chore] NF-64 QA 배포 SSH 키 처리 방식 수정",
+      "merged": "2026-06-07T03:21:05Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 145,
+      "heading": "[chore] NF-64 GitHub Actions CD 파이프라인 구축",
+      "merged": "2026-06-07T02:32:12Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 143,
+      "heading": "[fix] NF-63 QA 예산 0원 상태 시나리오 보강",
+      "merged": "2026-06-06T13:41:01Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 141,
+      "heading": "[docs] NF-63 QA 시나리오 사용법 문서 추가",
+      "merged": "2026-06-06T13:00:41Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 140,
+      "heading": "[feat] NF-63 QA 피드 마이페이지 상태팩 추가",
+      "merged": "2026-06-06T12:56:19Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 139,
+      "heading": "[feat] NF-63 QA 결정 회고 알림팩 추가",
+      "merged": "2026-06-06T12:53:00Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 138,
+      "heading": "[feat] NF-63 QA 기본 상태팩 추가",
+      "merged": "2026-06-06T12:47:51Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 137,
+      "heading": "[feat] NF-63 QA 시나리오 골격 추가",
+      "merged": "2026-06-06T12:43:41Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 135,
+      "heading": "[bug] NF-63 피드 신고 기타 사유 및 본인 게시글 투표 검증 보완",
+      "merged": "2026-06-05T09:11:33Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 131,
+      "heading": "[bug] NF-62 test1 QA BE 입력 검증 및 탈퇴 재가입 정책 보완",
+      "merged": "2026-06-05T06:55:29Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 133,
+      "heading": "[bug] NF-62 피드 QA 요청사항 보완",
+      "merged": "2026-06-05T06:44:00Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 128,
+      "heading": "[bug] NF-35 브라우저 렌더링 상품 링크 수집 복구",
+      "merged": "2026-06-05T02:22:38Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 126,
+      "heading": "[feat] NF-61 위시 상품 수정 API 추가",
+      "merged": "2026-06-04T14:49:48Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 111,
+      "heading": "[bug] NF-53 개발용 구매 숙려 플로우 결정 제출 409 수정",
+      "merged": "2026-06-03T12:01:15Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 122,
+      "heading": "[bug] NF-59 올리브영 링크 상품명 오추출 방지",
+      "merged": "2026-06-03T11:23:45Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 120,
+      "heading": "[bug] NF-58 회원 탈퇴 API 500 수정",
+      "merged": "2026-06-03T09:17:11Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 118,
+      "heading": "[feat] NF-57 마이페이지 소비 통계 및 위시 히스토리 응답 확장",
+      "merged": "2026-06-03T08:40:43Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 115,
+      "heading": "[codex] NF-56 B안 FCM 푸시 알림 연동",
+      "merged": "2026-06-03T05:15:56Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 116,
+      "heading": "[feat] NF-55 앱 심사용 고정 계정 토큰 발급 API 추가",
+      "merged": "2026-06-03T05:15:27Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 107,
+      "heading": "[feat] NF-51 피드홈 댓글 수 차단 반영",
+      "merged": "2026-06-01T07:26:42Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 99,
+      "heading": "[chore] NF-49 JaCoCo 커버리지 리포트 추가",
+      "merged": "2026-05-31T09:22:00Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 91,
+      "heading": "[test] NF-38 서비스/API 회귀 테스트 보강",
+      "merged": "2026-05-31T09:21:31Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 100,
+      "heading": "[fix] NF-48 CI 오류 해결",
+      "merged": "2026-05-29T02:11:23Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 66,
+      "heading": "[test] NF-38 QA 대비 단위 테스트 보강",
+      "merged": "2026-05-28T05:41:52Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 90,
+      "heading": "[chore] NF-44 GitHub Actions CI 설정 추가",
+      "merged": "2026-05-28T03:05:33Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 57,
+      "heading": "[feat] NF-36 예산 소진 상태 응답 추가",
+      "merged": "2026-05-27T06:21:52Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 80,
+      "heading": "[bug] #79 OAuth 앱 redirect_uri callback 단계 삭제 방지",
+      "merged": "2026-05-26T06:13:21Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 56,
+      "heading": "[feat] NF-35 카테고리 자동분류 우선순위 보강",
+      "merged": "2026-05-25T09:24:23Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 55,
+      "heading": "[feat] NF-35 브라우저 렌더링 기반 상품 링크 수집 구현",
+      "merged": "2026-05-25T09:24:00Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 54,
+      "heading": "[feat] NF-35 브라우저 렌더링 기반 상품 링크 수집 검증 리포트 추가",
+      "merged": "2026-05-25T09:23:34Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 73,
+      "heading": "[Docs] NF-40 Swagger 기반 API 명세 문서화",
+      "merged": "2026-05-25T08:28:46Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 75,
+      "heading": "[bug] NF-41 develop 미반영 PR 묶음 복구",
+      "merged": "2026-05-22T10:26:17Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 49,
+      "heading": "[bug] NF-32 홈 요약 조회와 DB trigger 테스트 안정화",
+      "merged": "2026-05-22T08:24:23Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 48,
+      "heading": "[bug] NF-31 구매 결정 결과와 리마인더 워커 안정성 보완",
+      "merged": "2026-05-22T08:23:42Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 47,
+      "heading": "[bug] NF-30 쇼핑 import preview와 wishlist 저장 계약 정합성 보완",
+      "merged": "2026-05-22T08:23:12Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 46,
+      "heading": "[bug] NF-29 인증/OAuth 보안 계약 보완",
+      "merged": "2026-05-22T08:22:47Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 225,
+      "heading": "[refactor] PB-115 백엔드 도메인 중심 패키지 구조 분리",
+      "merged": "2026-05-12T15:36:27Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 223,
+      "heading": "PB-103 Refactor: 백엔드 레포 경계 정리",
+      "merged": "2026-05-11T08:03:12Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 221,
+      "heading": "PB-103 Docs: Beach_complex 문서 진입점 정리",
+      "merged": "2026-05-11T02:59:39Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 220,
+      "heading": "[Docs] PB-113 Backend CD 트러블슈팅 및 운영 문서 정리",
+      "merged": "2026-05-02T17:40:08Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 25,
+      "heading": "NF-25 7일 후 알림 발송 워커 구현",
+      "merged": "2026-04-28T11:58:58Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 23,
+      "heading": "NF-24 MVP 담당 범위 백엔드 보완 API 구현",
+      "merged": "2026-04-28T11:53:18Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 20,
+      "heading": "[feat] NF-23 구매 결정 결과 처리 API 구현",
+      "merged": "2026-04-27T18:50:19Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 10,
+      "heading": "[feat] NF-8 카카오/구글 소셜 로그인 본 레포 적용",
+      "merged": "2026-04-27T18:39:43Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 8,
+      "heading": "[feat] NF-9 쇼핑 링크 import preview 구현",
+      "merged": "2026-04-27T18:38:27Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 16,
+      "heading": "[feat] NF-18 홈화면 요약 조회 API 구현",
+      "merged": "2026-04-27T18:37:22Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 14,
+      "heading": "[feat] NF-17 위시 상품 저장 및 조회 API 구현",
+      "merged": "2026-04-27T18:37:17Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 15,
+      "heading": "[feat] NF-16 온보딩 저장 API 구현",
+      "merged": "2026-04-27T18:37:11Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 18,
+      "heading": "[fix] NF-12 스키마 리뷰 보완",
+      "merged": "2026-04-27T15:30:56Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 6,
+      "heading": "NF-12 MVP 도메인/스키마 베이스라인 구현",
+      "merged": "2026-04-26T10:02:22Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 218,
+      "heading": "[fix] PB-112 Backend CD 헬스체크 재시도 루프 셸 호환성 수정",
+      "merged": "2026-04-16T23:42:07Z"
+    },
+    {
+      "repo": "SaGongSa-404/404_BE",
+      "id": 3,
+      "heading": "NF-7 Docs: 이슈 및 PR 템플릿 추가",
+      "merged": "2026-04-16T12:35:43Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 216,
+      "heading": "[fix] PB-111 Backend CD Firebase 비활성화 시 앱 부팅 실패 수정",
+      "merged": "2026-04-15T16:51:40Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 214,
+      "heading": "[fix] PB-110 Backend CD 이미지 태그 파싱 실패 수정",
+      "merged": "2026-04-10T09:57:44Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 212,
+      "heading": "PB-109 Backend CD 이미지 빌드 단계 실패 수정",
+      "merged": "2026-04-09T21:51:15Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 209,
+      "heading": "Chore: PB-99 백엔드 EC2 CD 초안 추가",
+      "merged": "2026-04-07T17:18:14Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 203,
+      "heading": "Docs: PB-101 README를 현재 코드 기준으로 정리",
+      "merged": "2026-03-23T02:45:44Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 201,
+      "heading": "[test] PB-91 (3/3) client·dto·domain 분기 테스트 보강",
+      "merged": "2026-03-17T13:52:20Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 200,
+      "heading": "[test] PB-91 (2/3) Test: 컨트롤러 경계 테스트 보강",
+      "merged": "2026-03-17T12:38:16Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 195,
+      "heading": "[test] PB-91 (1/3) 핵심 분기 테스트 보강 트랙 ",
+      "merged": "2026-03-11T04:22:26Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 198,
+      "heading": "[fix] PB-92 Flyway V2 체크섬 불일치 해결",
+      "merged": "2026-03-10T02:59:03Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 192,
+      "heading": "[test] PB-90 (03/03) AsyncEmailService @Retryable 통합테스트 추가",
+      "merged": "2026-03-09T02:34:32Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 191,
+      "heading": "[test] PB-90 (02/03) 이메일 전송 빈 선택 통합테스트 추가",
+      "merged": "2026-03-03T07:45:52Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 189,
+      "heading": "[test] PB-90 (01/03) 이메일 전송  AFTER_COMMIT + verify/resend 상태 전이",
+      "merged": "2026-02-26T05:06:35Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 186,
+      "heading": "[test] PB-89 이메일 전송 단위테스트 5종 추가",
+      "merged": "2026-02-25T06:03:07Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 177,
+      "heading": "[test]: PB-81 인증/인가 최소 통합테스트 + refresh 400 계약 정합화",
+      "merged": "2026-02-19T05:34:46Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 183,
+      "heading": "[docs] PB-87 트러블슈팅 문서 규칙 및 인덱스 스크립트 개선",
+      "merged": "2026-02-13T21:53:52Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 181,
+      "heading": "[bug] PB-86 Testcontainers Docker API 400 이슈 해결",
+      "merged": "2026-02-08T02:26:27Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 171,
+      "heading": "[test] PB-80 AuthService 단위 테스트 추가",
+      "merged": "2026-02-04T02:23:19Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 167,
+      "heading": "[test]: PB-76 시나리오2 통합 테스트 및 정렬 계약 반영",
+      "merged": "2026-01-29T07:08:55Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 162,
+      "heading": "[docs] PB-76 ADR-004/005 상태 수정, ADR-006/007 추가, README 보강",
+      "merged": "2026-01-27T05:26:48Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 155,
+      "heading": "[test] pb-71 s3 예약하기 통합테스트",
+      "merged": "2026-01-26T08:59:59Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 156,
+      "heading": "[docs] PB-66 트러블슈팅 문서 체계화(템플릿/인덱스 자동 정렬)",
+      "merged": "2026-01-21T07:32:08Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 158,
+      "heading": "[chore]: PB-73 docker-compose app 제거 및 ssot 정리",
+      "merged": "2026-01-21T06:40:37Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 153,
+      "heading": "[chore]: PB-72 gitleaks 훅 자동 설치 및 경로 보강",
+      "merged": "2026-01-20T00:51:24Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 146,
+      "heading": "[chore]: PB-67 git hooks + gitleaks 적용",
+      "merged": "2026-01-17T01:21:17Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 144,
+      "heading": "[feat]: PB-65 이메일 인증 플로우 추가",
+      "merged": "2026-01-14T06:50:11Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 140,
+      "heading": "[chore]PB-62 add spotless google java format",
+      "merged": "2026-01-12T04:48:59Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 139,
+      "heading": "[chore]PB-61 expand ci static tests",
+      "merged": "2026-01-12T01:39:49Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 133,
+      "heading": "[Chore] PB-60 CI UTF-8 강제 및 최소 정적 테스트",
+      "merged": "2026-01-08T05:07:02Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 130,
+      "heading": "fix: PB-58 test.md BOD제거",
+      "merged": "2026-01-08T00:56:17Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 126,
+      "heading": "[Test] PB-54 reservation test",
+      "merged": "2026-01-07T06:24:12Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 124,
+      "heading": "[fix] PB-56 add test.md link",
+      "merged": "2026-01-06T02:54:21Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 122,
+      "heading": "[docs] PB-55 ISSUE_TEMPLATE/test.md작성 및 pr 템플릿 작성 ",
+      "merged": "2026-01-06T02:34:23Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 118,
+      "heading": "[Chore] PB 51 update issue pr adr templates and create pr/docs template, pr/chore template",
+      "merged": "2026-01-05T07:18:45Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 113,
+      "heading": "[Feat] PB-43 booking availability unify",
+      "merged": "2026-01-05T04:21:02Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 104,
+      "heading": "[FE/feat] PB-41 로그인 페이지/회원가입 페이지 구현",
+      "merged": "2025-12-29T05:45:57Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 96,
+      "heading": "feat/PB-32 외부 API 연동 및 데이터 수집 기능 추가",
+      "merged": "2025-12-28T14:01:05Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 88,
+      "heading": "[Fix] PB-33 : gradlew.bat 파일 버그 해결",
+      "merged": "2025-12-27T05:29:18Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 85,
+      "heading": "[docs] PB-25 demos 문서 작성",
+      "merged": "2025-12-26T11:15:59Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 83,
+      "heading": "PB-29 fix:bugfix.md.md 이름 변경",
+      "merged": "2025-12-26T09:26:21Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 80,
+      "heading": "docs:이슈 템플릿 작성",
+      "merged": "2025-12-26T08:30:48Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 79,
+      "heading": "Test/pb 28",
+      "merged": "2025-12-26T07:16:57Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 76,
+      "heading": "docs:PR템플릿 작성완료",
+      "merged": "2025-12-26T06:37:19Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 41,
+      "heading": "PB-1 test",
+      "merged": "2025-12-24T06:44:42Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 40,
+      "heading": "PB-39 some change",
+      "merged": "2025-12-24T06:03:49Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 36,
+      "heading": "docs: move wiki content into docs directory",
+      "merged": "2025-11-26T14:11:30Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 38,
+      "heading": "[Docs] AI 해수욕장 날씨/혼잡도 API 스펙 추가",
+      "merged": "2025-11-26T14:11:12Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 30,
+      "heading": "작업: UI/카피 수정, 이벤트 이미지, 해시태그 정리 등",
+      "merged": "2025-10-27T01:45:00Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 29,
+      "heading": "Fix/status and thrending split",
+      "merged": "2025-10-26T07:12:43Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 28,
+      "heading": "fix(fe): 주소 정확 표기 + 거리 폴백 적용(좌표 숨김)",
+      "merged": "2025-10-25T17:09:47Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 27,
+      "heading": "fix",
+      "merged": "2025-10-25T16:15:49Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 24,
+      "heading": "fix(fe): robust updatedAt parsing (epoch s/ms/ISO) + guard unrealistic values",
+      "merged": "2025-10-25T15:36:50Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 20,
+      "heading": "feat: Leaflet 지도 연동 + 검색→상세 이동, 백엔드 tag/is_favorite 보강 및 필터/검색 안정화",
+      "merged": "2025-10-25T14:17:56Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 19,
+      "heading": "[BE] 분리: feat/search에서 front/ 제외 전부 반영 (src/**, Gradle, Docker 등)",
+      "merged": "2025-10-25T08:55:13Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 18,
+      "heading": "FE: 백엔드 연동(/api 프록시) + 목록 파싱 안정화",
+      "merged": "2025-10-25T08:06:25Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 17,
+      "heading": "Revert \"feat: beaches 태그/찜 컬럼 및 검색 필터 추가 + 프론트 /api 프록시 및 목록 파서 보강 및 검색\"",
+      "merged": "2025-10-25T07:22:28Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 16,
+      "heading": "feat: beaches 태그/찜 컬럼 및 검색 필터 추가 + 프론트 /api 프록시 및 목록 파서 보강 및 검색",
+      "merged": "2025-10-24T09:14:30Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 14,
+      "heading": "Feature/fe be integration",
+      "merged": "2025-10-24T00:49:54Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 13,
+      "heading": "Feature/fe be integration",
+      "merged": "2025-10-23T08:21:01Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 8,
+      "heading": "docs: add quickstart instructions",
+      "merged": "2025-10-15T10:57:23Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 7,
+      "heading": "fix: clean up BeachDetailView merge resolution",
+      "merged": "2025-10-15T08:35:13Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 4,
+      "heading": "feat: update front-end beach data integration",
+      "merged": "2025-10-15T07:00:00Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 6,
+      "heading": "feat: wire beach detail page to recent telemetry API",
+      "merged": "2025-10-15T06:55:52Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 2,
+      "heading": "Enable Gradle toolchain auto provisioning",
+      "merged": "2025-10-14T14:09:11Z"
+    },
+    {
+      "repo": "Beach-complex/Beach_complex",
+      "id": 1,
+      "heading": "Download Gradle wrapper jar on demand",
+      "merged": "2025-10-14T13:17:49Z"
+    }
+  ]
+}

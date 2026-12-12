@@ -3,684 +3,396 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>박재홍 · Backend Engineer</title>
-<meta name="description" content="Java·Spring 백엔드 엔지니어 박재홍의 포트폴리오. 구매 결정 트랜잭션, JPA 조회 쿼리 개선, 예약 동시성, 영속 이메일 작업과 장애 복구 사례를 소개합니다.">
-<meta property="og:title" content="박재홍 · Backend Engineer">
-<meta property="og:description" content="정합성, 재시도·동시성 제어, 배포와 관측까지 — Java·Spring 백엔드 포트폴리오">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
-<style>
-:root {
-  --bg: #f6f6f3;
-  --surface: #ffffff;
-  --ink: #15171b;
-  --ink-2: #3a3f47;
-  --muted: #69707b;
-  --line: #e2e3de;
-  --line-strong: #cfd1ca;
-  --accent: #1d6b57;
-  --accent-soft: #e4f0eb;
-  --code-bg: #f1f2ee;
-  --warn: #9a4b16;
-  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111315;
-    --surface: #181b1e;
-    --ink: #eceee9;
-    --ink-2: #c7cbc6;
-    --muted: #949a9f;
-    --line: #2a2e32;
-    --line-strong: #3a3f44;
-    --accent: #6cc4a6;
-    --accent-soft: #1b2e28;
-    --code-bg: #1f2326;
-    --warn: #e0a070;
-    color-scheme: dark;
-  }
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--sans);
-  font-size: 16px;
-  line-height: 1.7;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-}
-a { color: inherit; }
-.wrap { width: min(1040px, 100% - 32px); margin: 0 auto; }
-
-/* top bar */
-.bar {
-  position: sticky; top: 0; z-index: 10;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
-}
-.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 56px; }
-.bar .me { font-weight: 700; text-decoration: none; letter-spacing: -0.01em; white-space: nowrap; }
-.bar nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
-.bar nav::-webkit-scrollbar { display: none; }
-.bar nav a {
-  text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500;
-  padding: 6px 10px; border-radius: 6px; white-space: nowrap;
-}
-.bar nav a:hover { color: var(--ink); background: var(--line); }
-
-/* hero */
-.hero { padding: 72px 0 56px; }
-.eyebrow {
-  font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--accent); margin: 0 0 14px;
-}
-.hero h1 { font-size: clamp(40px, 7vw, 64px); line-height: 1.1; letter-spacing: -0.035em; margin: 0 0 22px; }
-.hero .lead { font-size: clamp(17px, 2.2vw, 20px); color: var(--ink-2); max-width: 680px; margin: 0 0 28px; line-height: 1.65; }
-.links { display: flex; flex-wrap: wrap; gap: 10px; }
-.btn {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 9px 16px;
-  border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface);
-  text-decoration: none; font-size: 15px; font-weight: 600;
-}
-.btn:hover { border-color: var(--ink); }
-.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.btn svg { width: 17px; height: 17px; flex: none; }
-
-.stats {
-  display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 48px;
-  border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden;
-}
-.stat { padding: 20px 22px; border-left: 1px solid var(--line); }
-.stat:first-child { border-left: 0; }
-.stat a { display: block; text-decoration: none; }
-.stat a:hover b { color: var(--accent); }
-a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.stat b { display: block; font-family: var(--mono); font-size: clamp(24px, 3.4vw, 32px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; }
-.http-results i { font-style: normal; white-space: nowrap; }
-.stat span { display: block; color: var(--muted); font-size: 14px; margin-top: 6px; line-height: 1.45; }
-
-/* sections */
-section.block { padding: 64px 0; border-top: 1px solid var(--line); }
-.sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 28px; flex-wrap: wrap; }
-.sec-no { font-family: var(--mono); font-size: 13px; color: var(--muted); }
-h2 { font-size: clamp(26px, 3.6vw, 34px); letter-spacing: -0.03em; line-height: 1.25; margin: 0; }
-h3 { font-size: 20px; letter-spacing: -0.02em; margin: 0; line-height: 1.4; }
-p { margin: 0 0 14px; }
-
-/* skills */
-.skills { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
-.skill { display: grid; grid-template-columns: 170px 1fr; gap: 8px 20px; align-items: center; padding: 16px 22px; border-top: 1px solid var(--line); }
-.skill:first-child { border-top: 0; }
-.skill h3 { font-family: var(--mono); font-size: 12.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
-.chips li { font-size: 14px; padding: 3px 10px; border-radius: 999px; background: var(--code-bg); color: var(--ink-2); }
-
-/* project */
-.project-head { display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; align-items: start; margin-bottom: 28px; }
-.project-head h2 { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.badge {
-  display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; letter-spacing: 0;
-  padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); text-decoration: none; white-space: nowrap;
-}
-.badge svg { width: 14px; height: 14px; }
-.project-head .summary { grid-column: 1 / -1; color: var(--ink-2); font-size: 17px; max-width: 760px; margin: 4px 0 0; }
-.meta { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 6px 36px; margin: 0 0 28px; padding: 18px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
-.meta div { min-width: 0; }
-.meta dt { font-size: 13px; color: var(--muted); }
-.meta dd { margin: 2px 0 0; font-weight: 600; font-size: 15px; }
-.meta dd a { text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
-
-.flow { list-style: none; padding: 0; margin: 0 0 32px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; counter-reset: f; }
-.flow li { counter-increment: f; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 14px; line-height: 1.45; color: var(--muted); }
-.flow li::before { content: counter(f, decimal-leading-zero); display: block; font-family: var(--mono); font-size: 11.5px; color: var(--accent); margin-bottom: 4px; }
-.flow li b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 2px; }
-
-.cases { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-.case { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 26px 28px; }
-.case-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px 20px; flex-wrap: wrap; margin-bottom: 16px; }
-.case-top h3 { display: flex; gap: 12px; align-items: baseline; }
-.case-top h3 .n { font-family: var(--mono); font-size: 13px; color: var(--accent); font-weight: 600; }
-.prs { display: flex; flex-wrap: wrap; gap: 6px; }
-.pr {
-  font-family: var(--mono); font-size: 12.5px; text-decoration: none; color: var(--muted);
-  border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; white-space: nowrap;
-}
-.pr:hover { color: var(--accent); border-color: var(--accent); }
-.pv { display: grid; grid-template-columns: 52px 1fr; gap: 10px 16px; margin: 0; }
-.pv dt { font-size: 13px; font-weight: 700; color: var(--muted); padding-top: 2px; }
-.pv dd { margin: 0; color: var(--ink-2); }
-.pv dd ul { margin: 0; padding-left: 18px; }
-.pv dd li + li { margin-top: 2px; }
-.pv dd strong { color: var(--ink); }
-.result { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-.result span {
-  font-size: 14px; font-variant-numeric: tabular-nums; padding: 6px 12px; border-radius: 8px;
-  background: var(--accent-soft); color: var(--accent); font-weight: 600;
-}
-.result span.plain { background: var(--code-bg); color: var(--ink-2); font-weight: 400; }
-pre {
-  margin: 16px 0 0; padding: 16px 18px; background: var(--code-bg); border-radius: 10px;
-  font-family: var(--mono); font-size: 13px; line-height: 1.6; overflow-x: auto; color: var(--ink-2);
-}
-pre .k { color: var(--accent); font-weight: 600; }
-code { font-family: var(--mono); font-size: 0.88em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
-pre code { background: none; padding: 0; font-size: inherit; }
-
-.steps { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.steps li { font-size: 13.5px; padding: 5px 11px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--bg); }
-.steps li.arrow { border: 0; background: none; padding: 0 2px; color: var(--muted); }
-.steps li.ok { border-color: var(--accent); color: var(--accent); font-weight: 600; }
-
-.supporting { margin: 20px 0 0; padding: 16px 20px; border-left: 3px solid var(--line-strong); color: var(--ink-2); font-size: 14px; }
-.supporting a { text-underline-offset: 3px; }
-
-/* oss */
-.oss-intro { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; margin-bottom: 32px; align-items: end; }
-.oss-intro p { color: var(--ink-2); font-size: 17px; margin: 0; }
-.oss-nums { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
-.oss-nums div { padding: 16px 18px; border-left: 1px solid var(--line); }
-.oss-nums div:first-child { border-left: 0; }
-.oss-nums b { display: block; font-family: var(--mono); font-size: 26px; font-weight: 600; letter-spacing: -0.03em; }
-.oss-nums span { font-size: 13px; color: var(--muted); }
-.oss-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.oss-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; display: flex; flex-direction: column; }
-.oss-card .repo { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin-bottom: 8px; }
-.oss-card .repo a { font-family: var(--mono); font-size: 14px; font-weight: 600; text-decoration: none; color: var(--accent); }
-.oss-card .repo span { font-family: var(--mono); font-size: 12.5px; color: var(--muted); white-space: nowrap; }
-.oss-card h3 { font-size: 17px; margin-bottom: 10px; }
-.oss-card p { color: var(--ink-2); font-size: 15px; margin-bottom: 8px; }
-.oss-card .verify { margin-top: auto; padding-top: 10px; font-size: 13.5px; color: var(--muted); border-top: 1px dashed var(--line); }
-
-details.all { margin-top: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
-details.all summary { cursor: pointer; padding: 18px 24px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
-details.all summary::-webkit-details-marker { display: none; }
-details.all summary::after { content: "+"; font-family: var(--mono); color: var(--muted); }
-details.all[open] summary::after { content: "−"; }
-.prlist { list-style: none; margin: 0; padding: 0 24px 16px; }
-.prlist li { display: grid; grid-template-columns: 92px 250px 1fr; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14.5px; align-items: baseline; }
-.prlist .d { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
-.prlist .r { font-family: var(--mono); font-size: 13px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.prlist a { text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
-
-footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--muted); font-size: 14px; }
-footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-footer a { color: var(--ink-2); }
-
-/* responsive */
-@media (max-width: 860px) {
-  .flow { grid-template-columns: repeat(3, 1fr); }
-  .oss-intro { grid-template-columns: 1fr; gap: 20px; }
-  .meta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; }
-  .prlist li { grid-template-columns: 1fr; gap: 2px; }
-  .prlist .r { white-space: normal; }
-}
-@media (max-width: 640px) {
-  html { scroll-padding-top: 108px; }
-  .wrap { width: calc(100% - 40px); }
-  .bar .wrap { height: auto; flex-direction: column; align-items: stretch; gap: 0; padding-top: 10px; }
-  .bar .me { align-self: flex-start; font-size: 14px; }
-  .bar nav { display: grid; grid-template-columns: auto auto auto auto; gap: 4px; padding: 6px 0; overflow: visible; }
-  .bar nav a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 4px; font-size: 12px; }
-  .hero { padding: 36px 0; }
-  .eyebrow { font-size: 11px; letter-spacing: 0.05em; }
-  .hero h1 { font-size: 44px; margin-bottom: 20px; }
-  .hero .lead { font-size: 17px; line-height: 1.8; margin-bottom: 24px; }
-  .links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .btn { justify-content: center; min-width: 0; min-height: 48px; padding: 10px 8px; font-size: 13px; }
-  .links .primary, .links [data-mail] { grid-column: 1 / -1; }
-  .btn [data-mail-text] { min-width: 0; }
-  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 28px; }
-  .stat { min-width: 0; padding: 18px 14px; }
-  .stat b { font-size: 27px; }
-  .stat b.http-results { display: flex; flex-direction: column; gap: 4px; font-size: 22px; }
-  .stat span { font-size: 12px; line-height: 1.6; }
-  .stat:nth-child(3) { border-left: 0; }
-  .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
-  section.block { padding: 36px 0; }
-  .sec-head { gap: 10px; margin-bottom: 22px; }
-  .project-head { grid-template-columns: minmax(0, 1fr); margin-bottom: 20px; }
-  .project-head h2 { align-items: flex-start; flex-direction: column; gap: 10px; }
-  .project-head .summary { font-size: 16px; line-height: 1.8; }
-  .meta { padding: 16px; gap: 16px 12px; }
-  .meta dd { font-size: 14px; }
-  .meta div:last-child { grid-column: 1 / -1; }
-  .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 24px; }
-  .flow li { padding: 12px; font-size: 13px; }
-  .case { min-width: 0; padding: 20px 16px; }
-  .case-top { gap: 12px; }
-  .case-top h3 { display: block; font-size: 18px; line-height: 1.55; }
-  .case-top h3 .n { display: block; margin-bottom: 6px; }
-  .pr { display: inline-flex; align-items: center; min-height: 36px; padding: 5px 10px; }
-  .pv { grid-template-columns: 1fr; gap: 2px; }
-  .skill { grid-template-columns: 1fr; padding: 16px 18px; }
-  .pv dt:not(:first-child) { margin-top: 14px; }
-  .pv dd { min-width: 0; font-size: 15px; line-height: 1.85; }
-  .pv dd li + li { margin-top: 8px; }
-  pre { max-width: 100%; padding: 14px; font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .result { gap: 6px; }
-  .result span { max-width: 100%; font-size: 13px; }
-  .steps { align-items: stretch; flex-direction: column; gap: 4px; }
-  .steps li { text-align: center; }
-  .steps li.arrow { font-size: 0; line-height: 1; }
-  .steps li.arrow::after { content: "↓"; font-size: 16px; }
-  .oss-cards { grid-template-columns: minmax(0, 1fr); }
-  .oss-card { min-width: 0; padding: 20px 16px; }
-  .oss-card .repo { flex-direction: column; gap: 6px; align-items: flex-start; margin-bottom: 12px; }
-  .oss-card .repo a { overflow-wrap: anywhere; }
-  .oss-card .repo span { color: var(--accent); font-size: 10px; background: var(--accent-soft); padding: 2px 7px; border-radius: 4px; }
-  .oss-nums b { font-size: 22px; }
-  .oss-nums div { padding: 14px 12px; }
-  .prlist { padding: 0 18px 12px; }
-  .prlist li { padding: 14px 0; gap: 6px; }
-  details.all summary { padding: 16px 18px; }
-  footer { padding: 28px 0 36px; }
-  footer .wrap { flex-direction: column; gap: 10px; font-size: 12px; }
-}
-@media (max-width: 360px) {
-  .wrap { width: calc(100% - 32px); }
-  .btn { font-size: 12px; gap: 6px; }
-  .meta { grid-template-columns: minmax(0, 1fr); }
-}
-
-/* print → portfolio.pdf */
-@page { size: A4; margin: 14mm 12mm; }
-@media print {
-  :root { --bg: #fff; --surface: #fff; }
-  body { font-size: 12.5px; line-height: 1.6; }
-  .bar, .no-print { display: none !important; }
-  .wrap { width: 100%; }
-  .hero { padding: 0 0 20px; }
-  .hero h1 { font-size: 38px; margin-bottom: 12px; }
-  .hero .lead { font-size: 15px; margin-bottom: 16px; }
-  .stats { margin-top: 20px; }
-  .stat { padding: 12px 14px; }
-  .stat b { font-size: 22px; }
-  section.block { padding: 24px 0; break-before: auto; }
-  #wigul, #beach, #oss { break-before: page; border-top: 0; padding-top: 0; }
-  .sec-head { margin-bottom: 14px; }
-  h2 { font-size: 24px; }
-  .case, .oss-card, .skill, .flow li, .meta, .stats { break-inside: avoid; }
-  .case { padding: 16px 18px; }
-  .cases, .oss-cards { gap: 10px; }
-  .flow { grid-template-columns: repeat(6, 1fr); margin-bottom: 16px; }
-  .meta { grid-template-columns: repeat(4, auto); margin-bottom: 16px; padding: 12px 16px; }
-  pre { font-size: 11px; padding: 10px 12px; }
-  a { text-decoration: none; }
-  details.all::details-content { content-visibility: visible; display: block; }
-  details.all summary::after { content: ""; }
-  .prlist li { grid-template-columns: 74px 210px 1fr; gap: 10px; padding: 4px 0; font-size: 11px; }
-  .prlist .d, .prlist .r { white-space: nowrap; font-size: 10.5px; }
-  .prlist .r { overflow: hidden; text-overflow: ellipsis; }
-  footer { padding: 16px 0 0; }
-}
-</style>
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' file:; img-src 'self' file:; font-src data:; script-src 'self' file:">
+<title>박재홍 · 백엔드 엔지니어</title>
+<meta name="description" content="Java와 Spring으로 만든 위굴과 Beach Complex의 백엔드 사례, 테스트 코드, 외부 프로젝트 기여 기록입니다.">
+<meta name="theme-color" content="#faf9f4">
+<meta property="og:title" content="박재홍 · 백엔드 엔지니어">
+<meta property="og:description" content="Java와 Spring으로 만든 위굴과 Beach Complex의 백엔드 사례, 테스트 코드, 외부 프로젝트 기여 기록입니다.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<link rel="alternate" hreflang="ko" href="./index.html">
+<link rel="alternate" hreflang="en" href="./en.html">
+<link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
+<link rel="stylesheet" href="./assets/type.css">
+<link rel="stylesheet" href="./assets/site.css">
+<link rel="stylesheet" href="./assets/print.css" media="print">
+<script defer src="./assets/contact.js"></script>
+<script defer src="./assets/home.js"></script>
 </head>
-<body>
-
-<header class="bar">
-  <div class="wrap">
-    <a class="me" href="#top">박재홍</a>
-    <nav aria-label="섹션">
-      <a href="#skills">기술</a>
-      <a href="#wigul">위굴</a>
-      <a href="#beach">Beach Complex</a>
-      <a href="#oss">오픈소스</a>
-    </nav>
+<body id="top">
+<a class="skip" href="#content">본문으로</a>
+<header class="bar-top"><div class="wrap">
+<a class="brand" href="#top"><img src="assets/mark.svg" width="31" height="31" alt="">PHJ2000</a>
+<nav aria-label="프로젝트와 기술">
+<a href="#wigul">위굴</a><a href="#beach">Beach Complex</a><a href="#oss">외부 기여</a><a href="#skills">기술</a>
+<a href="prs.html">PR 기록</a>
+</nav>
+<div class="tools"><a class="language" href="en.html" hreflang="en" lang="en">English</a>
+<a href="https://github.com/PHJ2000" class="profile">GitHub<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+</div></header>
+<main id="content" tabindex="-1"><div class="screen"><div class="wrap hero">
+ <div class="bio">
+  <div class="eyebrow"><span></span>Java 21 &nbsp; / &nbsp; Spring Boot</div>
+  <h1>백엔드 엔지니어<br><em>박재홍</em>입니다.</h1>
+  <p>같은 예약 요청이 열 번 들어와도 한 건만 저장되도록 설계합니다. 동시 요청과 서버 재시작을 테스트로 재현하고, 로그와 지표로 배포 이후를 살핍니다.</p>
+  <div class="actions"><a class="button solid" href="portfolio.pdf" download><svg aria-hidden="true" viewBox="0 0 18 18" width="17" height="17"><path d="M9 2v10m-4-4 4 4 4-4M3 13v3h12v-3"/></svg> 포트폴리오 PDF</a><a class="button" data-mail  hidden><svg aria-hidden="true" viewBox="0 0 18 18" width="18" height="18"><rect x="1" y="3" width="16" height="12" rx="2"/><path d="m2 4 7 6 7-6"/></svg>이메일</a></div>
+ </div>
+ <div class="figure">
+  <div class="figure-top"><span class="legend">TEST LOG</span>
+  <div class="options" role="group" aria-label="테스트 결과 선택" hidden>
+   <button type="button" aria-controls="reservations" aria-pressed="true">동시 예약</button>
+   <button type="button" aria-controls="queries" aria-pressed="false">쿼리 수</button>
+  </div></div>
+  <div id="reservations">
+   <div class="drawing"><svg class="requests" viewBox="0 0 482 207" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <g fill="none">
+ <path d="M38 30 H65 C124 30 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="30" r="4" fill="#a0efc2"/><path d="M38 46 H65 C124 46 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="46" r="4" fill="#a0efc2"/><path d="M38 62 H65 C124 62 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="62" r="4" fill="#a0efc2"/><path d="M38 78 H65 C124 78 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="78" r="4" fill="#a0efc2"/><path d="M38 94 H65 C124 94 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="94" r="4" fill="#a0efc2"/><path d="M38 110 H65 C124 110 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="110" r="4" fill="#a0efc2"/><path d="M38 126 H65 C124 126 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="126" r="4" fill="#a0efc2"/><path d="M38 142 H65 C124 142 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="142" r="4" fill="#a0efc2"/><path d="M38 158 H65 C124 158 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="158" r="4" fill="#a0efc2"/><path d="M38 174 H65 C124 174 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="174" r="4" fill="#a0efc2"/>
+ <circle cx="196" cy="102" r="47" fill="#113f39" stroke="#528e7c" stroke-dasharray="3 5"/>
+ <circle cx="196" cy="102" r="38" fill="#173f39" stroke="#a0efc2" stroke-width="1.5"/>
+ <g stroke="#bff8c9" stroke-width="2">
+ <ellipse cx="196" cy="90" rx="16" ry="6"/>
+ <path d="M180 90v24a16 6 0 0 0 32 0V90m-32 12a16 6 0 0 0 32 0"/>
+ </g>
+ <path d="M234 102C280 102 280 49 317 49h15" stroke="#a7f7b6" stroke-width="2"/>
+ <path d="M234 102C280 102 280 155 317 155h15" stroke="#a6cfc7" stroke-width="2" stroke-dasharray="5 5"/>
+ <circle cx="335" cy="49" r="6" fill="#baffbd"/>
+ <circle cx="335" cy="155" r="6" fill="#c9dbd8"/>
+ </g>
+ <g font-size="16" font-family="PHJ,system-ui,sans-serif" fill="#cbe2db">
+ <text x="10" y="201">10 POST</text>
+ <text x="196" y="173" text-anchor="middle" font-size="15" letter-spacing="1.2">UNIQUE</text>
+ <text x="356" y="45" fill="#baffbd" font-size="24" font-weight="740">201 × 1</text>
+ <text x="356" y="69">예약 성공</text>
+ <text x="356" y="151" fill="#f1f9f8" font-size="24" font-weight="740">409 × 9</text>
+ <text x="356" y="175">중복 요청</text>
+ </g></svg></div>
+   <p class="sr">요청 10건 중 1건은 201, 중복 9건은 409로 응답했습니다.</p>
+   <div class="caption"><div><b>동시 요청 10건, 저장은 1건</b><span>같은 사용자 · 해수욕장 · 예약 시각</span></div><a href="#beach-reservation">사례 보기<svg aria-hidden="true" viewBox="0 0 18 18" width="17" height="17"><path d="M2 9h14m-6-6 6 6-6 6"/></svg></a></div>
   </div>
-</header>
-
-<main id="top">
-<div class="wrap">
-
-  <section class="hero">
-    <p class="eyebrow">Backend Engineer · Java / Spring</p>
-    <h1>박재홍</h1>
-    <p class="lead">업무 규칙을 데이터 구조와 API로 옮기고, 그 규칙이 <strong>동시 요청·재시도·배포 실패</strong> 속에서도 지켜지는지 테스트와 운영 지표로 확인합니다.</p>
-    <div class="links">
-      <a class="btn primary" href="https://github.com/PHJ2000">
-        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-        github.com/PHJ2000
-      </a>
-      <a class="btn" data-mail href="#">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-        <span data-mail-text>koreaworldclass [at] gmail.com</span>
-      </a>
-      <a class="btn" href="https://play.google.com/store/apps/details?id=com.sa0sa.wigul">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>
-        위굴 · Google Play
-      </a>
-      <a class="btn no-print" href="./portfolio.pdf">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
-        PDF 다운로드
-      </a>
-    </div>
-
-    <div class="stats">
-      <div class="stat"><a href="#wigul-query"><b>44 → 4</b><span>JPA 목록 조회<br>쿼리 수 개선</span></a></div>
-      <div class="stat"><a href="#beach-reservation"><b class="http-results"><i>201×1</i> <i>409×9</i></b><span>동시 예약 10건에서<br>DB row 1건 확인</span></a></div>
-      <div class="stat"><a href="#beach-email"><b>재시작 복구</b><span>영속 이메일 작업<br>재시도·작업 소유권 검증</span></a></div>
-      <div class="stat"><a href="#wigul-deploy"><b>CI/CD</b><span>배포 자동화<br>Health Check 후 전환</span></a></div>
-    </div>
-  </section>
-
-  <section class="block" id="skills">
-    <div class="sec-head"><span class="sec-no">00</span><h2>기술</h2></div>
-    <div class="skills">
-      <div class="skill"><h3>Backend</h3><ul class="chips"><li>Java 21</li><li>Spring Boot</li><li>Spring MVC</li><li>Spring Security</li><li>JPA / Hibernate</li><li>JdbcTemplate</li><li>JWT · OAuth</li></ul></div>
-      <div class="skill"><h3>Data</h3><ul class="chips"><li>PostgreSQL</li><li>PostGIS</li><li>Caffeine</li><li>Flyway</li><li>DB 제약조건 · Trigger</li></ul></div>
-      <div class="skill"><h3>Test</h3><ul class="chips"><li>JUnit 5</li><li>MockMvc</li><li>Testcontainers</li><li>JaCoCo</li><li>부하 테스트</li></ul></div>
-      <div class="skill"><h3>Delivery</h3><ul class="chips"><li>GitHub Actions</li><li>Docker</li><li>GHCR</li><li>AWS EC2</li><li>GCP VM</li><li>Caddy · systemd</li></ul></div>
-      <div class="skill"><h3>Observability</h3><ul class="chips"><li>Micrometer Tracing</li><li>OpenTelemetry</li><li>Tempo</li><li>Loki · Alloy</li><li>Grafana</li></ul></div>
-    </div>
-  </section>
-
-  <!-- ───────── 위굴 ───────── -->
-  <section class="block" id="wigul">
-    <div class="sec-head"><span class="sec-no">01</span><span class="eyebrow" style="margin:0">Project</span></div>
-    <div class="project-head">
-      <h2>위굴 Backend
-        <a class="badge" href="https://play.google.com/store/apps/details?id=com.sa0sa.wigul">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-          Google Play 출시
-        </a>
-      </h2>
-      <p class="summary">충동구매 직전에 예산과 셀프체크로 구매를 한 번 더 점검하게 하는 소비 의사결정 서비스입니다. 인증부터 위시 저장, 구매 결정, 리마인더와 회고까지 이어지는 백엔드와 배포·운영을 담당했습니다.</p>
-    </div>
-    <dl class="meta">
-      <div><dt>기간</dt><dd>2026.03 – 2026.11</dd></div>
-      <div><dt>역할</dt><dd>백엔드 · 배포/운영</dd></div>
-      <div><dt>머지 PR</dt><dd>102건</dd></div>
-      <div><dt>저장소</dt><dd><a href="https://github.com/SaGongSa-404/404_BE">SaGongSa-404/404_BE</a></dd></div>
-    </dl>
-
-    <ol class="flow" aria-label="서비스 흐름">
-      <li><b>인증</b>OAuth · JWT</li>
-      <li><b>위시 저장</b>직접 입력 · 쇼핑 링크</li>
-      <li><b>구매 숙려</b>예산 · 셀프체크</li>
-      <li><b>GO / STOP</b>결정과 상태 전이</li>
-      <li><b>리마인더</b>7일 후 FCM 알림</li>
-      <li><b>회고</b>구매 결과 기록</li>
-    </ol>
-
-    <div class="cases">
-      <article class="case">
-        <div class="case-top">
-          <h3><span class="n">A</span>구매 결정 트랜잭션과 DB 불변조건</h3>
-          <div class="prs"><a class="pr" href="https://github.com/SaGongSa-404/404_BE/pull/6">PR #6</a><a class="pr" href="https://github.com/SaGongSa-404/404_BE/pull/20">PR #20</a></div>
-        </div>
-        <dl class="pv">
-          <dt>문제</dt><dd>구매 결정 한 번에 위시 상태, 월 예산, 리마인더, 결정 이벤트가 함께 바뀝니다. 일부만 반영되면 예산과 결정 결과가 어긋납니다.</dd>
-          <dt>해결</dt><dd><ul>
-            <li>결정 관련 변경을 <strong>하나의 트랜잭션</strong>으로 처리하고, 결과 조회 시 최신 상태가 아니라 <strong>결정 당시 이벤트</strong>를 반환</li>
-            <li>서비스 검증에 더해 <code>CHECK</code>·<code>UNIQUE</code>·partial index·trigger로 음수 금액, 셀프체크 범위, 활성 중복 데이터를 DB 레벨에서 차단</li>
-          </ul></dd>
-          <dt>검증</dt><dd>H2 대신 <strong>Testcontainers PostgreSQL</strong>로 Flyway 마이그레이션, JSONB, partial index, trigger를 실제 DB에서 검증</dd>
-        </dl>
-      </article>
-
-      <article class="case" id="wigul-query">
-        <div class="case-top">
-          <h3><span class="n">B</span>N+1 쿼리 제거</h3>
-          <div class="prs"><a class="pr" href="https://github.com/SaGongSa-404/404_BE/pull/246">PR #246</a></div>
-        </div>
-        <dl class="pv">
-          <dt>문제</dt><dd>마이페이지 목록 20건을 조회할 때 게시글마다 투표·작성자·상품을 따로 불러와 쿼리가 수십 번 실행됐습니다.</dd>
-          <dt>해결</dt><dd>게시글별 투표 조회를 단일 배치 쿼리로 바꾸고, 투표 목록은 게시글·작성자·상품을 fetch join으로 함께 로딩</dd>
-        </dl>
-        <div class="result"><span>내 게시글 24 → 5 쿼리</span><span>투표 목록 44 → 4 쿼리</span></div>
-      </article>
-
-      <article class="case">
-        <div class="case-top">
-          <h3><span class="n">C</span>비동기 작업 큐·재시도와 작업 소유권</h3>
-          <div class="prs"><a class="pr" href="https://github.com/SaGongSa-404/404_BE/pull/191">PR #191</a><a class="pr" href="https://github.com/SaGongSa-404/404_BE/pull/224">PR #224</a><a class="pr" href="https://github.com/SaGongSa-404/404_BE/pull/260">PR #260</a></div>
-        </div>
-        <dl class="pv">
-          <dt>문제</dt><dd>쇼핑몰에 따라 HTML 분석과 브라우저 렌더링을 병행하는 외부 상품 수집은 처리 시간이 길고, 응답 지연·사이트 장애의 영향을 받습니다. 중단된 작업을 재선점한 뒤 이전 워커가 늦게 완료하면 새 결과를 덮어쓰는 문제도 있었습니다.</dd>
-          <dt>해결</dt><dd><ul>
-            <li>PostgreSQL 작업 테이블(<code>PENDING → RUNNING → SUCCEEDED/FAILED</code>)과 <code>FOR UPDATE SKIP LOCKED</code> 기반 worker로 비동기 처리, <strong>202 + Location</strong> 응답</li>
-            <li>전체 큐 100개·사용자별 활성 작업 상한, 포화 시 429. 중단된 RUNNING 작업 재시도와 최대 시도 후 실패 처리</li>
-            <li>여러 사용자의 같은 URL 요청은 <strong>대표 작업 1건만 크롤링</strong>하고 결과를 전파, 성공 5분·실패 30초 단기 캐시</li>
-            <li>완료 UPDATE에 <strong><code>attempt_count</code> 조건</strong>을 추가해 오래된 실행의 성공·실패 결과와 후속 작업 갱신을 차단. DB 큐 선택 이유와 재검토 조건은 ADR로 기록</li>
-          </ul></dd>
-          <dt>검증</dt><dd>Testcontainers PostgreSQL로 선점·재시도·중단 복구를 검증하고, <a href="https://github.com/SaGongSa-404/404_BE/blob/develop/src/test/java/com/sagongsa/backend/itemimport/job/ShoppingImportJobOwnershipIntegrationTest.java">작업 소유권 통합 테스트</a>로 오래된 워커의 성공·실패 결과 차단을 재현했습니다. 전후 비교용 부하 테스트 도구(p50/p95/p99·오류율)도 작성했습니다.</dd>
-        </dl>
-      </article>
-
-      <article class="case" id="wigul-deploy">
-        <div class="case-top">
-          <h3><span class="n">D</span>새 버전의 상태를 확인한 뒤 전환하는 배포</h3>
-          <div class="prs"><a class="pr" href="https://github.com/SaGongSa-404/404_BE/pull/174">PR #174</a><a class="pr" href="https://github.com/SaGongSa-404/404_BE/pull/253">PR #253</a></div>
-        </div>
-        <dl class="pv">
-          <dt>문제</dt><dd>단일 GCP VM에서 기존 프로세스를 바로 교체하면, 새 버전이 정상적으로 실행되지 않을 때 서비스가 중단될 수 있습니다.</dd>
-          <dt>해결</dt><dd><ul>
-            <li>새 버전을 8081 포트에서 먼저 실행하고, <code>/health</code> 응답을 확인한 뒤 Caddy가 요청을 보내는 대상을 8081로 변경했습니다.</li>
-            <li>이후 8080 프로세스를 새 버전으로 교체하고 요청을 다시 8080으로 전환했습니다. 교체 중 오류가 발생하면 8081 프로세스가 계속 요청을 처리하도록 구성했습니다.</li>
-            <li>배포 전에 운영 프로필·인증 키·리다이렉트 설정을 검사해 설정 오류가 있으면 배포를 중단하도록 했습니다. FCM 인증 정보는 systemd drop-in 설정으로 실행 시점에 주입했습니다.</li>
-            <li>과도한 API 호출과 반복적인 로그인 시도에 대비해 경로별 요청 제한(429)을 적용하고, 차단 현황을 확인할 수 있는 지표를 추가했습니다.</li>
-          </ul></dd>
-          <dt>제약</dt><dd>VM 자체의 장애에는 대응하지 못하며, DB 스키마를 변경할 때는 기존 버전과 새 버전이 함께 동작할 수 있는지 별도로 확인해야 합니다.</dd>
-        </dl>
-        <ol class="steps" aria-label="배포 순서">
-          <li>빌드·테스트</li><li class="arrow">→</li>
-          <li>8081 실행</li><li class="arrow">→</li>
-          <li class="ok">/health 확인</li><li class="arrow">→</li>
-          <li>8081로 요청 전환</li><li class="arrow">→</li>
-          <li>8080 교체·전환</li>
-        </ol>
-      </article>
-    </div>
-    <p class="supporting"><strong>기타 구현 · 요청 멱등성</strong> — <code>Idempotency-Key</code>와 사용자별 partial unique index로 더블탭·timeout 재전송은 기존 결과를 반환하고, 같은 내용의 새로운 요청은 허용했습니다. <a href="https://github.com/SaGongSa-404/404_BE/pull/180">PR #180</a></p>
-  </section>
-
-  <!-- ───────── Beach Complex ───────── -->
-  <section class="block" id="beach">
-    <div class="sec-head"><span class="sec-no">02</span><span class="eyebrow" style="margin:0">Project</span></div>
-    <div class="project-head">
-      <h2>Beach Complex</h2>
-      <p class="summary">해수욕장 혼잡도·날씨 정보를 수집해 위치 기반으로 보여주고, 예약과 알림을 제공하는 서비스입니다. 백엔드와 AWS 배포, 관측 환경을 담당했습니다.</p>
-    </div>
-    <dl class="meta">
-      <div><dt>기간</dt><dd>2025.10 – 2026.11</dd></div>
-      <div><dt>역할</dt><dd>백엔드 · 인프라</dd></div>
-      <div><dt>머지 PR</dt><dd>77건</dd></div>
-      <div><dt>저장소</dt><dd><a href="https://github.com/Beach-complex/Beach_complex">Beach-complex/Beach_complex</a></dd></div>
-    </dl>
-
-    <div class="cases">
-      <article class="case" id="beach-email">
-        <div class="case-top">
-          <h3><span class="n">A</span>재시작·다중 워커 환경에서 복구되는 인증 이메일 작업</h3>
-          <div class="prs"><a class="pr" href="https://github.com/Beach-complex/Beach_complex/pull/271">PR #271</a></div>
-        </div>
-        <dl class="pv">
-          <dt>문제</dt><dd>기존 <code>AFTER_COMMIT + @Async/@Retryable</code> 방식은 애플리케이션이 종료되면 대기 중인 이메일 작업과 재시도 상태가 사라졌습니다.</dd>
-          <dt>해결</dt><dd><ul>
-            <li>인증 토큰과 AES-GCM으로 암호화한 발송 작업을 <strong>하나의 DB 트랜잭션</strong>으로 저장</li>
-            <li><code>FOR UPDATE SKIP LOCKED</code>로 선점·시도 횟수·이력을 먼저 커밋하고, <strong>SMTP는 DB 트랜잭션 밖에서 호출</strong></li>
-            <li>lease 만료 작업을 재선점하고 시도 번호가 일치할 때만 완료 갱신. 최초 포함 최대 4회·지수 백오프로 재시도</li>
-          </ul></dd>
-          <dt>검증</dt><dd><a href="https://github.com/Beach-complex/Beach_complex/blob/main/src/test/java/com/beachcheck/auth/integration/EmailJobIntegrationTest.java">PostgreSQL 통합 테스트</a>로 같은 DB를 유지한 Spring 컨텍스트 재시작, 두 워커의 동시 실행, 오래된 워커의 결과 차단, SMTP 수락 후 DB 기록 실패를 재현했습니다.</dd>
-          <dt>제약</dt><dd>SMTP 수락 후 DB 기록에 실패하거나 전송이 lease를 넘기면 중복 발송이 가능합니다. 발송 이력을 남기되 exactly-once는 보장하지 않습니다. 실제 SMTP 수신과 운영 장애 복구 실험은 별도 검증 대상입니다.</dd>
-        </dl>
-        <div class="result"><span>재시작 후 미완료 작업 복구</span><span>오래된 워커의 완료 갱신 차단</span></div>
-      </article>
-
-      <article class="case" id="beach-reservation">
-        <div class="case-top">
-          <h3><span class="n">B</span>동시 예약 요청에서 1건만 저장</h3>
-          <div class="prs"><a class="pr" href="https://github.com/Beach-complex/Beach_complex/pull/155">PR #155</a></div>
-        </div>
-        <dl class="pv">
-          <dt>문제</dt><dd>같은 사용자·해수욕장·시간의 예약이 동시에 들어오면, 서비스의 사전 조회만으로는 경쟁 조건을 막을 수 없습니다.</dd>
-          <dt>해결</dt><dd>DB <code>UNIQUE</code> 제약을 마지막 방어선으로 두고, 충돌을 500이 아닌 <strong>409 ProblemDetail</strong>(<code>RESERVATION_DUPLICATE</code>)로 변환</dd>
-          <dt>검증</dt><dd>10개 스레드 동시 요청을 MockMvc·실제 repository·고정 <code>Clock</code>으로 재현해 HTTP 응답과 최종 저장 상태를 함께 확인. 시간 경계(400), 인증(401), 타인 예약 취소(404), 취소 후 재예약도 검증</dd>
-        </dl>
-        <div class="result"><span>201 × 1</span><span>409 × 9</span><span>DB row × 1</span></div>
-      </article>
-
-      <article class="case">
-        <div class="case-top">
-          <h3><span class="n">C</span>Outbox·분산 Trace와 로그 연결</h3>
-          <div class="prs"><a class="pr" href="https://github.com/Beach-complex/Beach_complex/pull/236">PR #236</a><a class="pr" href="https://github.com/Beach-complex/Beach_complex/pull/243">PR #243</a><a class="pr" href="https://github.com/Beach-complex/Beach_complex/pull/246">PR #246</a><a class="pr" href="https://github.com/Beach-complex/Beach_complex/pull/264">PR #264</a></div>
-        </div>
-        <dl class="pv">
-          <dt>문제</dt><dd>HTTP 요청, 비동기 이메일, 스케줄러가 각각 로그만 남겨 하나의 요청이 어디서 실패했는지 따라가기 어려웠습니다.</dd>
-          <dt>해결</dt><dd><ul>
-            <li>Micrometer Tracing(OpenTelemetry)으로 HTTP·이메일 작업·SMTP 시도·스케줄러 구간을 계측하고 traceId를 로그 MDC와 연결. 복구된 이메일 시도는 생산 Trace와 Span Link로 연결</li>
-            <li>스케줄러는 실행별 root span과 대상별 span으로 나누고, 결과를 <code>success/skipped/error</code>로 제한해 개인정보·고카디널리티 값 수집을 차단</li>
-            <li>Outbox의 조회·FCM 전송·상태 갱신을 span으로 나누고, 재시도·영구 실패와 DB 커밋 결과를 추적</li>
-            <li>Alloy → Loki 로그 파이프라인을 구성하고 Grafana에서 <strong>로그 ↔ Trace</strong>를 오가도록 연결</li>
-          </ul></dd>
-          <dt>검증</dt><dd>in-memory exporter 기반 통합 테스트로 span 부모 관계와 예외 전파, MDC 정리 확인</dd>
-          <dt>제약</dt><dd>Outbox는 조회와 전송 트랜잭션이 분리되어 있어 다중 인스턴스의 중복 선점 방지는 추가 검증 과제로 남아 있습니다.</dd>
-        </dl>
-      </article>
-
-      <article class="case">
-        <div class="case-top">
-          <h3><span class="n">D</span>AWS EC2 컨테이너 배포 자동화</h3>
-          <div class="prs"><a class="pr" href="https://github.com/Beach-complex/Beach_complex/pull/209">PR #209</a><a class="pr" href="https://github.com/Beach-complex/Beach_complex/pull/216">PR #216</a></div>
-        </div>
-        <dl class="pv">
-          <dt>해결</dt><dd><ul>
-            <li>이미지를 <code>latest</code>와 <strong>commit SHA</strong>로 태깅해 배포 버전을 추적하고, secret은 이미지 밖 EC2 env 파일로 주입</li>
-            <li>배포 후 Actuator Health를 재시도로 확인하고, 실패하면 컨테이너 상태와 최근 로그를 바로 출력</li>
-            <li>Firebase가 비활성화된 환경에서 앱이 부팅에 실패하던 문제를 조건부 빈 등록으로 해결</li>
-          </ul></dd>
-          <dt>실행 기록</dt><dd><a href="https://github.com/Beach-complex/Beach_complex/actions/runs/35329635508">2026.09.18 CD 성공</a> 이후, <a href="https://github.com/Beach-complex/Beach_complex/actions/runs/41298701025">11.01 실행</a>은 이미지 빌드·푸시에 성공했으나 EC2 SSH 접속 단계에서 실패했습니다. 이후 배포 복구 성공은 확인되지 않았습니다.</dd>
-        </dl>
-        <ol class="steps" aria-label="배포 순서">
-          <li>Docker Buildx</li><li class="arrow">→</li>
-          <li>GHCR · SHA 태그</li><li class="arrow">→</li>
-          <li>EC2 Compose pull/up</li><li class="arrow">→</li>
-          <li class="ok">Actuator Health</li>
-        </ol>
-      </article>
-    </div>
-    <p class="supporting"><strong>기타 구현 · 주기 수집과 상태 모델</strong> — 30분 주기로 혼잡도·날씨를 수집하고 관측 이력과 조회용 현재 상태를 분리했습니다. 응답이 없는 대상만 건너뛰고, <code>Clock</code>으로 시간 경계를 검증했습니다. <a href="https://github.com/Beach-complex/Beach_complex/pull/96">PR #96</a></p>
-  </section>
-
-  <!-- ───────── OSS ───────── -->
-  <section class="block" id="oss">
-    <div class="sec-head"><span class="sec-no">03</span><h2>오픈소스 기여</h2></div>
-    <div class="oss-intro">
-      <p>Java 라이브러리의 데이터 정밀도·직렬화·코드 출력·JDBC 로그에서 경계 조건을 고쳤습니다. <strong>버그 재현 → 원인 분석 → 회귀 테스트</strong>로 변경을 검증하고, 프로젝트별 테스트 범위와 결과를 각 PR에 기록했습니다.</p>
-      <div class="oss-nums">
-        <div><b>95</b><span>머지된 PR</span></div>
-        <div><b>70</b><span>외부 저장소</span></div>
-        <div><b>4</b><span>대표 기여 사례</span></div>
-      </div>
-    </div>
-
-    <div class="oss-cards">
-      <article class="oss-card">
-        <div class="repo"><a href="https://github.com/networknt/json-schema-validator">networknt / json-schema-validator</a><span>MERGED</span></div>
-        <h3>큰 정수·소수의 multipleOf 판정 정밀도 보존</h3>
-        <p><code>9007199254740993</code>이 double 변환으로 반올림되어 배수 여부가 틀리던 문제를 수정했습니다. 정수·BigDecimal 값을 보존하고, 극단적인 scale에서도 거대한 거듭제곱을 만들지 않도록 계산했습니다.</p>
-        <p>동일한 수정 사항을 master와 2.x에 반영했습니다. JSON reader가 이미 잃은 정밀도는 별도 이슈로 구분했습니다.</p>
-        <div class="verify"><a href="https://github.com/networknt/json-schema-validator/pull/1290">PR #1290</a> · <a href="https://github.com/networknt/json-schema-validator/pull/1291">#1291</a> · 회귀 테스트 138 / 136건 통과<br>PR 기록: master Java 17·21, 2.x Java 8·17에서 clean verify 통과</div>
-      </article>
-      <article class="oss-card">
-        <div class="repo"><a href="https://github.com/RoaringBitmap/RoaringBitmap">RoaringBitmap</a><span>MERGED</span></div>
-        <h3>삭제 후 직렬화 결과가 깨지는 버그</h3>
-        <p><code>Roaring64Bitmap.remove</code>가 bitmap → array 컨테이너 전환 결과를 반영하지 않아, 이후 portable 직렬화 왕복이 손상되던 문제를 수정했습니다.</p>
-        <p>서로 다른 high key의 임계값 회귀 테스트 3건으로 수정 전 실패와 수정 후 정상 동작을 확인했습니다.</p>
-        <div class="verify"><a href="https://github.com/RoaringBitmap/RoaringBitmap/pull/853">PR #853</a> · PR 기록: Java 21 테스트 35,297건, 7건 skipped</div>
-      </article>
-      <article class="oss-card">
-        <div class="repo"><a href="https://github.com/javaparser/javaparser">javaparser</a><span>MERGED</span></div>
-        <h3>단항 연산자 출력이 식의 의미를 바꾸는 버그</h3>
-        <p><code>- -x</code>가 <code>--x</code>(감소 연산자)로 합쳐지는 문제를 두 Pretty Printer와 LexicalPreservingPrinter에서 수정했습니다. 기존 증가·감소 연산자 토큰은 그대로 유지했습니다.</p>
-        <p>부호 있는 리터럴과 AST 편집을 포함한 회귀 테스트 33건 중 수정 전 22건이 실패했고, 수정 후 모두 통과했습니다.</p>
-        <div class="verify"><a href="https://github.com/javaparser/javaparser/pull/5151">PR #5151</a> · PR 기록: Java 17 전체 verify, 5,673건 보고·41건 skipped</div>
-      </article>
-      <article class="oss-card">
-        <div class="repo"><a href="https://github.com/jdbc-observations/datasource-proxy">jdbc-observations / datasource-proxy</a><span>MERGED</span></div>
-        <h3>제어 문자 때문에 깨지는 JDBC JSON 로그 수정</h3>
-        <p>SQL 문자열에 NUL 등 제어 문자가 포함되면 쿼리 로그가 유효한 JSON으로 파싱되지 않았습니다. 기존 단축 escape는 유지하고, 나머지 U+0020 미만 문자를 Unicode escape로 처리했습니다.</p>
-        <p>문자열 단위와 전체 쿼리 로그 회귀 테스트를 추가하고, JSON 파서로 원래 쿼리 문자열이 복원되는지 확인했습니다.</p>
-        <div class="verify"><a href="https://github.com/jdbc-observations/datasource-proxy/pull/135">PR #135</a> · PR 기록: Java 8 mvn verify, 533건 통과</div>
-      </article>
-    </div>
-
-    <details class="all">
-      <summary>머지된 PR 보기</summary>
-      <ul class="prlist">
-        <li><span class="d">2026-10-15</span><span class="r">repowise-dev/repowise</span><a href="https://github.com/repowise-dev/repowise/pull/3848">fix(health): count declared parameters across languages</a></li>
-        <li><span class="d">2026-10-15</span><span class="r">jOOQ/jOOX</span><a href="https://github.com/jOOQ/jOOX/pull/194">Fix #166: Handle empty transformation results</a></li>
-        <li><span class="d">2026-10-14</span><span class="r">jOOQ/jOOU</span><a href="https://github.com/jOOQ/jOOU/pull/27">Reject out-of-range unsigned long strings</a></li>
-        <li><span class="d">2026-10-14</span><span class="r">networknt/json-schema-validator</span><a href="https://github.com/networknt/json-schema-validator/pull/1291">[2.x] Preserve exact multipleOf operands</a></li>
-        <li><span class="d">2026-10-14</span><span class="r">networknt/json-schema-validator</span><a href="https://github.com/networknt/json-schema-validator/pull/1290">Preserve exact multipleOf operands</a></li>
-        <li><span class="d">2026-10-13</span><span class="r">javers/javers</span><a href="https://github.com/javers/javers/pull/1501">Preserve SQL Timestamp nanoseconds in JSON</a></li>
-        <li><span class="d">2026-10-12</span><span class="r">jOOQ/jOOR</span><a href="https://github.com/jOOQ/jOOR/pull/131">Handle null values in Reflect.equals and hashCode</a></li>
-        <li><span class="d">2026-10-12</span><span class="r">networknt/json-schema-validator</span><a href="https://github.com/networknt/json-schema-validator/pull/1298">[2.x] Fix uniqueItems validation for non-array inputs</a></li>
-        <li><span class="d">2026-10-12</span><span class="r">networknt/json-schema-validator</span><a href="https://github.com/networknt/json-schema-validator/pull/1297">Fix uniqueItems validation for non-array inputs</a></li>
-        <li><span class="d">2026-10-12</span><span class="r">aeron-io/agrona</span><a href="https://github.com/aeron-io/agrona/pull/380">Fix IntArrayList operations with different null values</a></li>
-        <li><span class="d">2026-10-11</span><span class="r">stleary/JSON-java</span><a href="https://github.com/stleary/JSON-java/pull/1087">Fix Property enumeration without local entries</a></li>
-        <li><span class="d">2026-10-11</span><span class="r">vavr-io/vavr</span><a href="https://github.com/vavr-io/vavr/pull/3358">Preserve priority order in PriorityQueue.distinctBy</a></li>
-        <li><span class="d">2026-10-10</span><span class="r">java-diff-utils/java-diff-utils</span><a href="https://github.com/java-diff-utils/java-diff-utils/pull/238">Track line-count changes when applying fuzzy patches</a></li>
-        <li><span class="d">2026-10-10</span><span class="r">jgrapht/jgrapht</span><a href="https://github.com/jgrapht/jgrapht/pull/1391">Preserve shortest-path edges in Kou-Markowsky-Berman Steiner trees</a></li>
-        <li><span class="d">2026-10-10</span><span class="r">jhalterman/typetools</span><a href="https://github.com/jhalterman/typetools/pull/88">Compare reified parameterized types structurally</a></li>
-        <li><span class="d">2026-10-09</span><span class="r">JSQLParser/JSqlParser</span><a href="https://github.com/JSQLParser/JSqlParser/pull/2757">fix: deparse casts to single-field row types</a></li>
-        <li><span class="d">2026-10-09</span><span class="r">FasterXML/java-classmate</span><a href="https://github.com/FasterXML/java-classmate/pull/126">Include array element types in equality and hashing</a></li>
-        <li><span class="d">2026-10-08</span><span class="r">knowm/XChart</span><a href="https://github.com/knowm/XChart/pull/1035">Allow tick spacing hints per Y-axis group</a></li>
-        <li><span class="d">2026-10-08</span><span class="r">javaparser/javaparser</span><a href="https://github.com/javaparser/javaparser/pull/5151">Preserve unary operator token boundaries in all printers</a></li>
-        <li><span class="d">2026-10-07</span><span class="r">knowm/XChart</span><a href="https://github.com/knowm/XChart/pull/1033">Accept null-free immutable lists in box charts</a></li>
-        <li><span class="d">2026-10-07</span><span class="r">ethlo/itu</span><a href="https://github.com/ethlo/itu/pull/70">Detect leap seconds across UTC offset date boundaries</a></li>
-        <li><span class="d">2026-10-07</span><span class="r">modelmapper/modelmapper</span><a href="https://github.com/modelmapper/modelmapper/pull/789">Preserve large floating-point values when converting to BigInteger</a></li>
-        <li><span class="d">2026-10-07</span><span class="r">albfernandez/juniversalchardet</span><a href="https://github.com/albfernandez/juniversalchardet/pull/73">Return unsigned values from EncodingDetectorInputStream.read()</a></li>
-        <li><span class="d">2026-10-07</span><span class="r">mangstadt/ez-vcard</span><a href="https://github.com/mangstadt/ez-vcard/pull/165">Disable grouping separators in vCard floating-point values</a></li>
-        <li><span class="d">2026-10-07</span><span class="r">fathzer/javaluator</span><a href="https://github.com/fathzer/javaluator/pull/16">Preserve large finite values when rounding</a></li>
-        <li><span class="d">2026-10-06</span><span class="r">jline/jline3</span><a href="https://github.com/jline/jline3/pull/2305">fix: recompute tab position after truncation</a></li>
-        <li><span class="d">2026-10-06</span><span class="r">semver4j/semver4j</span><a href="https://github.com/semver4j/semver4j/pull/478">Fix upper bounds for zero-major partial caret ranges</a></li>
-        <li><span class="d">2026-10-06</span><span class="r">jdbc-observations/datasource-proxy</span><a href="https://github.com/jdbc-observations/datasource-proxy/pull/135">Escape remaining control characters in JSON query logs</a></li>
-        <li><span class="d">2026-10-06</span><span class="r">haraldk/TwelveMonkeys</span><a href="https://github.com/haraldk/TwelveMonkeys/pull/1356">Fix CompoundReader reset across reader boundaries</a></li>
-        <li><span class="d">2026-10-06</span><span class="r">tinylog-org/tinylog</span><a href="https://github.com/tinylog-org/tinylog/pull/935">Handle a closing escape tick at the end of a message</a></li>
-        <li><span class="d">2026-10-06</span><span class="r">optimatika/ojAlgo</span><a href="https://github.com/optimatika/ojAlgo/pull/695">Preserve milliseconds when converting offset and zoned date-times</a></li>
-        <li><span class="d">2026-10-06</span><span class="r">amaembo/streamex</span><a href="https://github.com/amaembo/streamex/pull/288">Avoid intermediate overflow when splitting combination streams</a></li>
-        <li><span class="d">2026-10-06</span><span class="r">vigna/dsiutils</span><a href="https://github.com/vigna/dsiutils/pull/10">Reject negative skips before changing reader state</a></li>
-        <li><span class="d">2026-10-06</span><span class="r">JOML-CI/JOML</span><a href="https://github.com/JOML-CI/JOML/pull/428">Fix integer overflow in gridDistance</a></li>
-        <li><span class="d">2026-10-06</span><span class="r">lukas-krecan/JsonUnit</span><a href="https://github.com/lukas-krecan/JsonUnit/pull/1206">Preserve shared matches in unordered array comparisons</a></li>
-        <li><span class="d">2026-10-05</span><span class="r">RoaringBitmap/RoaringBitmap</span><a href="https://github.com/RoaringBitmap/RoaringBitmap/pull/853">Preserve replacement containers in Roaring64Bitmap.remove</a></li>
-        <li><span class="d">2026-10-05</span><span class="r">making/yavi</span><a href="https://github.com/making/yavi/pull/519">Preserve set membership semantics in containsAll constraints</a></li>
-        <li><span class="d">2026-10-05</span><span class="r">Sekelenao/Flinkboot</span><a href="https://github.com/Sekelenao/Flinkboot/pull/267">#237: fix(core): reject exponential backoff multiplier equal to one</a></li>
-        <li><span class="d">2026-10-05</span><span class="r">Sekelenao/Flinkboot</span><a href="https://github.com/Sekelenao/Flinkboot/pull/266">#243: docs(core): add execution package info</a></li>
-      </ul>
-    </details>
-  </section>
-
-</div>
-</main>
-
-<footer>
-  <div class="wrap">
-    <span>박재홍 · Backend Engineer</span>
-    <span><a data-mail href="#"><span data-mail-text>koreaworldclass [at] gmail.com</span></a> · <a href="https://github.com/PHJ2000">github.com/PHJ2000</a> · 2026.12.08 기준 (KST)</span>
+  <div id="queries" hidden>
+   <div class="drawing"><div class="queries">
+ <div><b>투표한 게시글</b><div><span>개선 전</span><i aria-hidden="true" class="bar count-44"></i><strong>44</strong></div><div><span>개선 후</span><i aria-hidden="true" class="bar count-4"></i><strong>4</strong></div></div>
+ <div><b>내 게시글</b><div><span>개선 전</span><i aria-hidden="true" class="bar count-24"></i><strong>24</strong></div><div><span>개선 후</span><i aria-hidden="true" class="bar count-5"></i><strong>5</strong></div></div>
+ </div></div>
+   <div class="caption"><div><b>목록별 SQL 문 수</b><span>각 20건 · Hibernate 통계</span></div><a href="#wigul-query">사례 보기<svg aria-hidden="true" viewBox="0 0 18 18" width="17" height="17"><path d="M2 9h14m-6-6 6 6-6 6"/></svg></a></div>
   </div>
-</footer>
+ </div>
+</div><nav class="wrap overview" aria-label="목차"><a href="#wigul"><span>01</span><span><b>위굴<svg aria-hidden="true" viewBox="0 0 18 18" width="17" height="17"><path d="M2 9h14m-6-6 6 6-6 6"/></svg></b><small>구매 결정과 예산</small></span><strong>110 PR</strong></a><a href="#beach"><span>02</span><span><b>Beach Complex<svg aria-hidden="true" viewBox="0 0 18 18" width="17" height="17"><path d="M2 9h14m-6-6 6 6-6 6"/></svg></b><small>동시 예약과 작업 복구</small></span><strong>79 PR</strong></a><a href="#oss"><span>03</span><span><b>외부 기여<svg aria-hidden="true" viewBox="0 0 18 18" width="17" height="17"><path d="M2 9h14m-6-6 6 6-6 6"/></svg></b><small>외부 저장소 79곳</small></span><strong>110 PR</strong></a></nav><section class="wrap project section" id="wigul">
+ <div class="abstract"><span class="kicker"><span>01</span>PROJECT</span>
+ <h2>위굴</h2>
+ <p class="role">백엔드 · 배포 및 운영</p><p class="period">2026.03 — 2026.11</p>
+ <p class="abstract-text">구매 전 예산과 질문으로 충동구매를 줄이는 소비 기록 서비스입니다. 인증부터 위시 저장, 구매 결정, 7일 후 알림과 회고까지 백엔드를 맡았습니다.</p>
+ <ol class="flow"><li>위시 저장</li><li>예산 확인</li><li>구매 결정</li><li>7일 후 회고</li></ol>
+ <div class="refs"><a href="https://github.com/SaGongSa-404/404_BE">저장소<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://play.google.com/store/apps/details?id=com.sa0sa.wigul&amp;hl=ko&amp;gl=KR">Google Play<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ <a href="prs.html#wigul" class="browse">병합된 PR 110건<svg aria-hidden="true" viewBox="0 0 18 18" width="17" height="17"><path d="M2 9h14m-6-6 6 6-6 6"/></svg></a>
+ </div>
+ <div class="cases">
+ <div class="detail-nav"><button type="button" class="expand" hidden>모두 펼치기</button></div>
+ <article id="wigul-query" tabindex="-1">
+ <div class="case-heading"><span>W01 &nbsp; / &nbsp; JPA</span><a class="permalink" aria-label="목록 20건의 쿼리 수를 줄인 방법 · 사례 링크" href="#wigul-query"><svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M6.5 5.5 9 3a4.25 4.25 0 0 1 6 6l-2 2M5 7 3 9a4.25 4.25 0 0 0 6 6l2.5-2.5m-6-1 7-7"/></svg></a></div>
+ <h3>목록 20건의 쿼리 수를 줄인 방법</h3><p class="result">투표 목록 44 → 4회 · 내 게시글 24 → 5회</p>
+ <details open>
+ <summary><span>접근 방법과 검증</span><svg aria-hidden="true" viewBox="0 0 18 18" width="22" height="22"><path d="M3 9h12"/><path class="vertical" d="M9 3v12"/></svg></summary>
+ <dl class="entries"><div><dt>문제</dt><dd>마이페이지에서 게시글을 하나 읽을 때마다 투표를 다시 조회했습니다. 투표 목록의 작성자와 상품도 개별 쿼리로 불러왔습니다.</dd></div><div><dt>구현</dt><dd>현재 페이지의 게시글 ID로 투표를 한 번에 조회했습니다. 투표 목록은 fetch join으로 게시글과 작성자, 상품을 함께 읽고 활성 투표에 부분 인덱스를 추가했습니다.</dd></div><div><dt>검증</dt><dd>PostgreSQL에 목록별 20건을 넣고 Hibernate 통계를 초기화한 뒤 준비한 SQL 문 수를 셌습니다. 응답 시간은 측정 범위에서 제외했습니다.</dd></div></dl>
+ <div class="refs"><a href="https://github.com/SaGongSa-404/404_BE/pull/246">PR #246<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/SaGongSa-404/404_BE/blob/9f87823e9f26fbcc84ecd6a0fbb74f54f5351d95/src/test/java/com/sagongsa/backend/mypage/MypageQueryCountIntegrationTest.java#L45-L89">통합 테스트<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </details>
+</article>
+<article id="wigul-decision" tabindex="-1">
+ <div class="case-heading"><span>W02 &nbsp; / &nbsp; PostgreSQL</span><a class="permalink" aria-label="결정과 예산을 함께 저장하기 · 사례 링크" href="#wigul-decision"><svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M6.5 5.5 9 3a4.25 4.25 0 0 1 6 6l-2 2M5 7 3 9a4.25 4.25 0 0 0 6 6l2.5-2.5m-6-1 7-7"/></svg></a></div>
+ <h3>결정과 예산을 함께 저장하기</h3><p class="result">저장 실패 시 전체 취소 · 중복 차감 방지</p>
+ <details>
+ <summary><span>접근 방법과 검증</span><svg aria-hidden="true" viewBox="0 0 18 18" width="22" height="22"><path d="M3 9h12"/><path class="vertical" d="M9 3v12"/></svg></summary>
+ <dl class="entries"><div><dt>문제</dt><dd>구매를 확정하면 위시 상태, 월 예산, 알림과 결정 이력이 바뀝니다. 알림만 저장에 실패해도 예산과 이력이 어긋날 수 있습니다.</dd></div><div><dt>구현</dt><dd>네 변경을 하나의 트랜잭션에 넣고 결정 시점의 기록을 결과로 돌려줬습니다. 금액 범위와 중복 조건은 PostgreSQL 제약으로도 검사했습니다.</dd></div><div><dt>검증</dt><dd>Testcontainers에서 PostgreSQL과 Flyway를 실행했습니다. 알림 저장이 실패하면 앞선 쓰기도 취소되고, 같은 결정을 동시에 완료해도 예산이 한 번만 바뀌는지 확인했습니다.</dd></div></dl>
+ <div class="refs"><a href="https://github.com/SaGongSa-404/404_BE/pull/6">PR #6<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/SaGongSa-404/404_BE/pull/20">PR #20<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/SaGongSa-404/404_BE/pull/48">PR #48<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/SaGongSa-404/404_BE/blob/9f87823e9f26fbcc84ecd6a0fbb74f54f5351d95/src/test/java/com/sagongsa/backend/decision/DecisionApiIntegrationTest.java#L51-L96">통합 테스트<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </details>
+</article>
+<article id="wigul-queue" tabindex="-1">
+ <div class="case-heading"><span>W03 &nbsp; / &nbsp; Worker</span><a class="permalink" aria-label="늦게 끝난 워커의 덮어쓰기 차단 · 사례 링크" href="#wigul-queue"><svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M6.5 5.5 9 3a4.25 4.25 0 0 1 6 6l-2 2M5 7 3 9a4.25 4.25 0 0 0 6 6l2.5-2.5m-6-1 7-7"/></svg></a></div>
+ <h3>늦게 끝난 워커의 덮어쓰기 차단</h3><p class="result">재선점 후 이전 시도의 성공과 실패 모두 차단</p>
+ <details>
+ <summary><span>접근 방법과 검증</span><svg aria-hidden="true" viewBox="0 0 18 18" width="22" height="22"><path d="M3 9h12"/><path class="vertical" d="M9 3v12"/></svg></summary>
+ <dl class="entries"><div><dt>문제</dt><dd>상품 수집 작업이 지연돼 다른 워커가 작업을 이어받아도 이전 워커가 뒤늦게 성공이나 실패를 기록할 수 있었습니다.</dd></div><div><dt>구현</dt><dd>요청에는 202와 조회 주소를 반환하고 PostgreSQL 큐에서 SKIP LOCKED로 작업을 가져왔습니다. 같은 URL은 한 번만 수집하고, 시도 번호가 맞아야 대표 작업과 연결된 작업을 갱신합니다.</dd></div><div><dt>검증</dt><dd>작업을 만료시킨 뒤 이전 시도의 성공과 실패를 각각 전달했습니다. 새 작업과 대기 중인 후속 작업이 모두 바뀌지 않는지 확인했습니다.</dd></div></dl>
+ <div class="refs"><a href="https://github.com/SaGongSa-404/404_BE/pull/191">PR #191<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/SaGongSa-404/404_BE/pull/224">PR #224<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/SaGongSa-404/404_BE/pull/260">PR #260<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/SaGongSa-404/404_BE/blob/9f87823e9f26fbcc84ecd6a0fbb74f54f5351d95/src/test/java/com/sagongsa/backend/itemimport/job/ShoppingImportJobOwnershipIntegrationTest.java">통합 테스트<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </details>
+</article>
+<article id="wigul-deploy" tabindex="-1">
+ <div class="case-heading"><span>W04 &nbsp; / &nbsp; Caddy</span><a class="permalink" aria-label="트래픽 전환 전에 새 버전 확인하기 · 사례 링크" href="#wigul-deploy"><svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M6.5 5.5 9 3a4.25 4.25 0 0 1 6 6l-2 2M5 7 3 9a4.25 4.25 0 0 0 6 6l2.5-2.5m-6-1 7-7"/></svg></a></div>
+ <h3>트래픽 전환 전에 새 버전 확인하기</h3><p class="result">단일 QA 가상 머신에서 전환과 복귀 확인</p>
+ <details>
+ <summary><span>접근 방법과 검증</span><svg aria-hidden="true" viewBox="0 0 18 18" width="22" height="22"><path d="M3 9h12"/><path class="vertical" d="M9 3v12"/></svg></summary>
+ <dl class="entries"><div><dt>문제</dt><dd>QA 서버의 기존 프로세스를 바로 교체하면 새 버전이 준비되는 동안 요청이 실패할 수 있었습니다.</dd></div><div><dt>구현</dt><dd>8081에서 새 버전을 실행하고 /health를 확인한 뒤 Caddy를 전환했습니다. 8080 교체가 끝나면 원래 포트로 돌아가고, 실패하면 8081로 요청을 보냅니다.</dd></div><div><dt>검증</dt><dd>GCP QA 서버에서 포트 전환과 복귀를 리허설했습니다. 단일 서버 장애는 남으며, 스키마 변경 시 두 버전의 호환성을 별도로 확인해야 합니다.</dd></div></dl>
+ <div class="refs"><a href="https://github.com/SaGongSa-404/404_BE/pull/174">PR #174<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/SaGongSa-404/404_BE/pull/253">요청 제한 및 지표 · #253<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </details>
+</article>
+ <aside><h3>위시 등록의 멱등성</h3><p>사용자와 Idempotency-Key를 묶어 재전송에는 기존 결과를 돌려주고, 같은 상품을 별도로 저장하는 요청은 허용했습니다.</p><div class="refs"><a href="https://github.com/SaGongSa-404/404_BE/pull/180">PR #180<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div></aside>
+ </div></section>
+<section class="wrap project section" id="beach">
+ <div class="abstract"><span class="kicker"><span>02</span>PROJECT</span>
+ <h2>Beach Complex</h2>
+ <p class="role">백엔드 · 인프라</p><p class="period">2025.10 — 2026.11</p>
+ <p class="abstract-text">위치에 따라 가까운 해수욕장의 날씨와 혼잡도를 보여주고 예약과 알림을 제공하는 서비스입니다. 백엔드와 AWS 배포, 로그와 요청 추적 환경을 맡았습니다.</p>
+ <ol class="flow"><li>날씨 수집</li><li>위치 검색</li><li>예약</li><li>알림</li></ol>
+ <div class="refs"><a href="https://github.com/Beach-complex/Beach_complex">저장소<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ <a href="prs.html#beach" class="browse">병합된 PR 79건<svg aria-hidden="true" viewBox="0 0 18 18" width="17" height="17"><path d="M2 9h14m-6-6 6 6-6 6"/></svg></a>
+ </div>
+ <div class="cases">
+ <div class="detail-nav"><button type="button" class="expand" hidden>모두 펼치기</button></div>
+ <article id="beach-reservation" tabindex="-1">
+ <div class="case-heading"><span>B01 &nbsp; / &nbsp; Concurrency</span><a class="permalink" aria-label="동시에 들어온 예약 10건을 처리하는 법 · 사례 링크" href="#beach-reservation"><svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M6.5 5.5 9 3a4.25 4.25 0 0 1 6 6l-2 2M5 7 3 9a4.25 4.25 0 0 0 6 6l2.5-2.5m-6-1 7-7"/></svg></a></div>
+ <h3>동시에 들어온 예약 10건을 처리하는 법</h3><p class="result">201 응답 1건 · 409 응답 9건 · DB 저장 1건</p>
+ <details open>
+ <summary><span>접근 방법과 검증</span><svg aria-hidden="true" viewBox="0 0 18 18" width="22" height="22"><path d="M3 9h12"/><path class="vertical" d="M9 3v12"/></svg></summary>
+ <dl class="entries"><div><dt>문제</dt><dd>같은 사용자가 같은 해수욕장과 시각을 예약하면 두 요청이 사전 조회를 모두 통과할 수 있습니다. 중복 응답도 충돌 시점에 따라 달랐습니다.</dd></div><div><dt>구현</dt><dd>DB의 UNIQUE 제약을 유지하고, 저장 중에 중복이 확인돼도 HTTP 409와 오류 코드 RESERVATION_DUPLICATE를 돌려주도록 통일했습니다.</dd></div><div><dt>검증</dt><dd>고정 시각과 실제 저장소를 사용해 MockMvc에서 스레드 10개로 요청했습니다. 응답 수와 최종 DB 행을 함께 검사하고, 취소 뒤 재예약도 확인했습니다.</dd></div></dl>
+ <div class="refs"><a href="https://github.com/Beach-complex/Beach_complex/pull/155">PR #155<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/blob/35123a7a0120f009fe55fde35a5c30b14393b835/src/test/java/com/beachcheck/reservation/integration/ReservationControllerIntegrationTest.java#L511-L599">통합 테스트<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </details>
+</article>
+<article id="beach-email" tabindex="-1">
+ <div class="case-heading"><span>B02 &nbsp; / &nbsp; Retry</span><a class="permalink" aria-label="재시작 후에도 이어지는 인증 메일 · 사례 링크" href="#beach-email"><svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M6.5 5.5 9 3a4.25 4.25 0 0 1 6 6l-2 2M5 7 3 9a4.25 4.25 0 0 0 6 6l2.5-2.5m-6-1 7-7"/></svg></a></div>
+ <h3>재시작 후에도 이어지는 인증 메일</h3><p class="result">작업과 시도 이력을 보존하고 최대 4회 시도</p>
+ <details>
+ <summary><span>접근 방법과 검증</span><svg aria-hidden="true" viewBox="0 0 18 18" width="22" height="22"><path d="M3 9h12"/><path class="vertical" d="M9 3v12"/></svg></summary>
+ <dl class="entries"><div><dt>문제</dt><dd>서버가 꺼지면 메모리에서 대기하던 발송 작업과 재시도 상태가 함께 사라졌습니다.</dd></div><div><dt>구현</dt><dd>인증 토큰과 암호화한 메일 작업을 함께 저장했습니다. 워커는 시도 번호를 먼저 기록하고 트랜잭션 밖에서 SMTP를 호출합니다. 점유 기간이 만료되면 다른 워커가 이어받습니다.</dd></div><div><dt>검증</dt><dd>같은 DB로 서버 컨텍스트를 다시 띄우고 두 워커의 동시 실행과 늦은 완료를 재현했습니다. SMTP 수락 뒤 DB 기록이 실패하면 메일이 중복 발송될 수 있습니다.</dd></div></dl>
+ <div class="refs"><a href="https://github.com/Beach-complex/Beach_complex/pull/271">PR #271<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/blob/35123a7a0120f009fe55fde35a5c30b14393b835/src/test/java/com/beachcheck/auth/integration/EmailJobIntegrationTest.java#L73-L298">통합 테스트<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </details>
+</article>
+<article id="beach-trace" tabindex="-1">
+ <div class="case-heading"><span>B03 &nbsp; / &nbsp; Tracing</span><a class="permalink" aria-label="비동기 작업까지 요청 흐름 추적하기 · 사례 링크" href="#beach-trace"><svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M6.5 5.5 9 3a4.25 4.25 0 0 1 6 6l-2 2M5 7 3 9a4.25 4.25 0 0 0 6 6l2.5-2.5m-6-1 7-7"/></svg></a></div>
+ <h3>비동기 작업까지 요청 흐름 추적하기</h3><p class="result">Grafana에서 요청 로그와 Trace를 양방향으로 연결</p>
+ <details>
+ <summary><span>접근 방법과 검증</span><svg aria-hidden="true" viewBox="0 0 18 18" width="22" height="22"><path d="M3 9h12"/><path class="vertical" d="M9 3v12"/></svg></summary>
+ <dl class="entries"><div><dt>문제</dt><dd>HTTP 요청, 이메일, 스케줄러가 따로 로그를 남겨 어느 단계부터 처리가 지연됐는지 파악하기 어려웠습니다.</dd></div><div><dt>구현</dt><dd>Micrometer와 OpenTelemetry로 구간을 나누고 로그에 trace ID를 연결했습니다. 복구한 이메일은 원래 요청과 Span Link로 잇고 Alloy와 Loki로 로그를 수집했습니다.</dd></div><div><dt>검증</dt><dd>메모리 내보내기 도구로 부모 구간과 오류 전달, 작업이 끝난 뒤 로그 문맥 정리를 확인했습니다. 스케줄러 결과는 성공, 건너뜀, 오류 세 값으로 제한했습니다.</dd></div></dl>
+ <div class="refs"><a href="https://github.com/Beach-complex/Beach_complex/pull/236">PR #236<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/pull/237">PR #237<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/pull/243">PR #243<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/pull/244">PR #244<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/pull/246">PR #246<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/pull/264">PR #264<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </details>
+</article>
+<article id="beach-deploy" tabindex="-1">
+ <div class="case-heading"><span>B04 &nbsp; / &nbsp; AWS</span><a class="permalink" aria-label="빌드부터 EC2 배포까지 실패 지점 기록 · 사례 링크" href="#beach-deploy"><svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M6.5 5.5 9 3a4.25 4.25 0 0 1 6 6l-2 2M5 7 3 9a4.25 4.25 0 0 0 6 6l2.5-2.5m-6-1 7-7"/></svg></a></div>
+ <h3>빌드부터 EC2 배포까지 실패 지점 기록</h3><p class="result">9월 18일 배포 성공 · 11월 1일 SSH 단계 실패</p>
+ <details>
+ <summary><span>접근 방법과 검증</span><svg aria-hidden="true" viewBox="0 0 18 18" width="22" height="22"><path d="M3 9h12"/><path class="vertical" d="M9 3v12"/></svg></summary>
+ <dl class="entries"><div><dt>문제</dt><dd>이미지 빌드가 끝나도 서버 접속이나 설정 문제로 서비스가 시작되지 않을 수 있습니다.</dd></div><div><dt>구현</dt><dd>이미지에 커밋 SHA를 붙여 GHCR에 올리고 EC2에서는 환경 파일로 설정을 주입했습니다. 배포 뒤 Actuator로 상태를 확인하고 실패하면 컨테이너 상태와 로그를 남겼습니다.</dd></div><div><dt>검증</dt><dd>2026년 11월 1일 실행은 이미지 업로드 후 EC2 SSH 연결에서 멈췄습니다. 이후 배포가 복구됐다는 기록은 집계일에 확인하지 못했습니다.</dd></div></dl>
+ <div class="refs"><a href="https://github.com/Beach-complex/Beach_complex/pull/209">PR #209<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/pull/216">PR #216<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/actions/runs/35329635508">09.18 · 성공<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/actions/runs/41298701025">11.01 · 실패<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </details>
+</article>
+ <aside><h3>외부 데이터 수집</h3><p>혼잡도와 날씨를 주기적으로 수집해 관측 이력과 조회용 현재 상태를 분리했습니다. 응답이 없는 지점은 건너뛰고 다른 지점을 계속 처리합니다.</p><div class="refs"><a href="https://github.com/Beach-complex/Beach_complex/pull/96">PR #96<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div></aside>
+ </div></section><section class="wrap section contributions" id="oss">
+ <div class="oss-top"><div><span class="kicker"><span>03</span>CONTRIBUTIONS</span>
+ <h2>외부 프로젝트 기여</h2>
+ <p>외부 저장소 79곳에서 PR 110건이 병합됐습니다. 아래 네 사례의 검증 결과는 각 PR에 남긴 기록입니다.</p></div>
+ <a href="prs.html#external" class="button">외부 기여 전체 보기<svg aria-hidden="true" viewBox="0 0 18 18" width="17" height="17"><path d="M2 9h14m-6-6 6 6-6 6"/></svg></a>
+ </div>
+ <div class="oss-grid"><article>
+ <a href="https://github.com/networknt/json-schema-validator" class="repo">networknt/json-schema-validator<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a>
+ <code>9007199254740993 % 2</code>
+ <h3>큰 정수의 배수 판정 오류</h3>
+ <p>정수 9007199254740993이 double 변환으로 짝수가 되던 문제를 고쳤습니다. multipleOf 검사에서 정수와 BigDecimal을 보존합니다. JSON을 읽을 때 이미 잃은 정밀도는 복구할 수 없습니다.</p>
+ <p class="verify">master 138건, 2.x 136건 회귀 테스트 통과</p>
+ <div class="refs"><a href="https://github.com/networknt/json-schema-validator/pull/1290">PR #1290<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/networknt/json-schema-validator/pull/1291">PR #1291<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </article>
+<article>
+ <a href="https://github.com/RoaringBitmap/RoaringBitmap" class="repo">RoaringBitmap/RoaringBitmap<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a>
+ <code>Roaring64Bitmap.remove()</code>
+ <h3>삭제 뒤 깨지는 직렬화 결과</h3>
+ <p>요소를 지울 때 비트맵 컨테이너가 배열로 바뀌어도 이전 참조가 남았습니다. 교체한 컨테이너를 반영해 직렬화한 데이터를 다시 읽을 수 있게 했습니다.</p>
+ <p class="verify">서로 다른 상위 키 3개로 전환 임계값 재현</p>
+ <div class="refs"><a href="https://github.com/RoaringBitmap/RoaringBitmap/pull/853">PR #853<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </article>
+<article>
+ <a href="https://github.com/javaparser/javaparser" class="repo">javaparser/javaparser<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a>
+ <code>- -x   ≠   --x</code>
+ <h3>출력 과정에서 바뀌는 연산자</h3>
+ <p>단항 마이너스 두 개가 감소 연산자로 합쳐져 식의 의미가 달라졌습니다. 프린터 세 곳에서 토큰 경계를 지키고 기존 증가·감소 연산자를 유지했습니다.</p>
+ <p class="verify">회귀 테스트 33건 중 수정 전 22건 실패, 수정 후 모두 통과</p>
+ <div class="refs"><a href="https://github.com/javaparser/javaparser/pull/5151">PR #5151<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </article>
+<article>
+ <a href="https://github.com/jdbc-observations/datasource-proxy" class="repo">jdbc-observations/datasource-proxy<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a>
+ <code>NUL   →   \u0000</code>
+ <h3>제어 문자가 든 JDBC 로그</h3>
+ <p>SQL에 NUL 같은 제어 문자가 있으면 JSON 로그를 읽을 수 없었습니다. 짧은 이스케이프는 유지하고 나머지 제어 문자를 유니코드로 이스케이프했습니다.</p>
+ <p class="verify">Java 8 테스트 533건 통과, JSON 파서로 원문 복원 확인</p>
+ <div class="refs"><a href="https://github.com/jdbc-observations/datasource-proxy/pull/135">PR #135<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </article></div>
+ <p class="fine">2026.12.12 KST · PHJ2000이 작성하고 병합된 공개 PR 기준입니다. 외부 기여에서는 본인 소유 저장소와 두 서비스의 팀 저장소, 스터디 및 워크숍을 제외했습니다. 같은 수정을 여러 브랜치에 반영한 경우 PR마다 한 건으로 셌습니다.</p>
+</section><section class="wrap section skills" id="skills">
+ <div><span class="kicker"><span>04</span>STACK</span><h2>사용 기술</h2></div>
+ <dl><div><dt>Backend</dt><dd>Java 21 · Spring Boot · MVC · Security · JPA · Hibernate · JdbcTemplate · JWT · OAuth</dd></div><div><dt>Data</dt><dd>PostgreSQL · PostGIS · Flyway · Caffeine</dd></div><div><dt>Testing</dt><dd>JUnit 5 · MockMvc · Testcontainers · JaCoCo</dd></div><div><dt>Delivery</dt><dd>GitHub Actions · Docker · GHCR · AWS EC2 · GCP VM · Caddy · systemd</dd></div><div><dt>Observability</dt><dd>Micrometer Tracing · OpenTelemetry · Tempo · Alloy · Loki · Grafana</dd></div></dl>
+ </section></div><div class="paper"><section class="sheet sheet-1">
+ <div class="mast"><strong>PHJ2000</strong><span>BACKEND ENGINEERING</span><span>2026.12.12 · KST</span></div>
+ <div class="paper-body">
+ <h1>박재홍 <small>백엔드 엔지니어</small></h1>
+ <p class="paper-bio">같은 예약 요청이 열 번 들어와도 한 건만 저장되도록 설계합니다. 동시 요청과 서버 재시작을 테스트로 재현하고, 로그와 지표로 배포 이후를 살핍니다.</p>
+ <div class="contacts"><a class="email" data-mail data-address hidden></a><a href="https://github.com/PHJ2000">github.com/PHJ2000<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ <div class="paper-fig">
+  <div><b>Beach Complex</b><svg class="requests" viewBox="0 0 482 207" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <g fill="none">
+ <path d="M38 30 H65 C124 30 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="30" r="4" fill="#a0efc2"/><path d="M38 46 H65 C124 46 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="46" r="4" fill="#a0efc2"/><path d="M38 62 H65 C124 62 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="62" r="4" fill="#a0efc2"/><path d="M38 78 H65 C124 78 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="78" r="4" fill="#a0efc2"/><path d="M38 94 H65 C124 94 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="94" r="4" fill="#a0efc2"/><path d="M38 110 H65 C124 110 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="110" r="4" fill="#a0efc2"/><path d="M38 126 H65 C124 126 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="126" r="4" fill="#a0efc2"/><path d="M38 142 H65 C124 142 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="142" r="4" fill="#a0efc2"/><path d="M38 158 H65 C124 158 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="158" r="4" fill="#a0efc2"/><path d="M38 174 H65 C124 174 120 102 182 102" stroke="#74c6af" stroke-width="1.3" opacity=".62"/>
+  <circle cx="34" cy="174" r="4" fill="#a0efc2"/>
+ <circle cx="196" cy="102" r="47" fill="#113f39" stroke="#528e7c" stroke-dasharray="3 5"/>
+ <circle cx="196" cy="102" r="38" fill="#173f39" stroke="#a0efc2" stroke-width="1.5"/>
+ <g stroke="#bff8c9" stroke-width="2">
+ <ellipse cx="196" cy="90" rx="16" ry="6"/>
+ <path d="M180 90v24a16 6 0 0 0 32 0V90m-32 12a16 6 0 0 0 32 0"/>
+ </g>
+ <path d="M234 102C280 102 280 49 317 49h15" stroke="#a7f7b6" stroke-width="2"/>
+ <path d="M234 102C280 102 280 155 317 155h15" stroke="#a6cfc7" stroke-width="2" stroke-dasharray="5 5"/>
+ <circle cx="335" cy="49" r="6" fill="#baffbd"/>
+ <circle cx="335" cy="155" r="6" fill="#c9dbd8"/>
+ </g>
+ <g font-size="16" font-family="PHJ,system-ui,sans-serif" fill="#cbe2db">
+ <text x="10" y="201">10 POST</text>
+ <text x="196" y="173" text-anchor="middle" font-size="15" letter-spacing="1.2">UNIQUE</text>
+ <text x="356" y="45" fill="#baffbd" font-size="24" font-weight="740">201 × 1</text>
+ <text x="356" y="69">예약 성공</text>
+ <text x="356" y="151" fill="#f1f9f8" font-size="24" font-weight="740">409 × 9</text>
+ <text x="356" y="175">중복 요청</text>
+ </g></svg><strong>동시 요청 10건, DB 저장 1건</strong><span>같은 사용자와 해수욕장, 같은 예약 시각</span></div>
+  <div><b>위굴</b><div class="queries">
+ <div><b>투표한 게시글</b><div><span>개선 전</span><i aria-hidden="true" class="bar count-44"></i><strong>44</strong></div><div><span>개선 후</span><i aria-hidden="true" class="bar count-4"></i><strong>4</strong></div></div>
+ <div><b>내 게시글</b><div><span>개선 전</span><i aria-hidden="true" class="bar count-24"></i><strong>24</strong></div><div><span>개선 후</span><i aria-hidden="true" class="bar count-5"></i><strong>5</strong></div></div>
+ </div><strong>각 20건을 조회할 때의 SQL 문 수</strong><span>Hibernate 통계로 측정</span></div>
+ </div>
+ <h2>프로젝트와 기여</h2>
+ <div class="paper-menu">
+ <div><span>02</span><b>위굴</b><span>백엔드 · 배포 및 운영</span><strong>110 PR</strong></div><div><span>03</span><b>Beach Complex</b><span>백엔드 · 인프라</span><strong>79 PR</strong></div>
+ <div><span>04</span><b>외부 기여</b><span>외부 저장소 79곳</span><strong>110 PR</strong></div>
+ </div>
+ <h2>사용 기술</h2>
+ <dl class="print-skills"><div><dt>Backend</dt><dd>Java 21 · Spring Boot · MVC · Security · JPA · Hibernate · JdbcTemplate · JWT · OAuth</dd></div><div><dt>Data</dt><dd>PostgreSQL · PostGIS · Flyway · Caffeine</dd></div><div><dt>Testing</dt><dd>JUnit 5 · MockMvc · Testcontainers · JaCoCo</dd></div><div><dt>Delivery</dt><dd>GitHub Actions · Docker · GHCR · AWS EC2 · GCP VM · Caddy · systemd</dd></div><div><dt>Observability</dt><dd>Micrometer Tracing · OpenTelemetry · Tempo · Alloy · Loki · Grafana</dd></div></dl>
+ <p class="fine">PR 수는 위 날짜까지 직접 작성하고 병합된 공개 PR 기준입니다. 본문의 PR 번호와 테스트 이름을 누르면 GitHub 원문이 열립니다.</p></div>
+ <div class="folio"><span>박재홍 · 백엔드 엔지니어</span><a href="https://github.com/PHJ2000">github.com/PHJ2000<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><b>01 / 04</b></div>
+ </section><section class="sheet sheet-2">
+ <div class="mast"><strong>PHJ2000</strong><span>PROJECT 01</span><span>2026.12.12 · KST</span></div>
+ <div class="paper-body"><div class="paper-header">
+ <h2>위굴</h2><span>2026.03 — 2026.11</span></div>
+ <div class="paper-role">백엔드 · 배포 및 운영 · 110 PR <span><a href="https://github.com/SaGongSa-404/404_BE">SaGongSa-404/404_BE<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://play.google.com/store/apps/details?id=com.sa0sa.wigul&amp;hl=ko&amp;gl=KR">Google Play<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></span></div>
+ <p>구매 전 예산과 질문으로 충동구매를 줄이는 소비 기록 서비스입니다. 인증부터 위시 저장, 구매 결정, 7일 후 알림과 회고까지 백엔드를 맡았습니다.</p>
+ <div class="paper-cases">
+ <article>
+ <h3><small>01</small> 목록 20건의 쿼리 수를 줄인 방법</h3>
+ <p class="result">투표 목록 44 → 4회 · 내 게시글 24 → 5회</p>
+ <dl class="entries"><div><dt>문제</dt><dd>마이페이지에서 게시글을 하나 읽을 때마다 투표를 다시 조회했습니다. 투표 목록의 작성자와 상품도 개별 쿼리로 불러왔습니다.</dd></div><div><dt>구현</dt><dd>현재 페이지의 게시글 ID로 투표를 한 번에 조회했습니다. 투표 목록은 fetch join으로 게시글과 작성자, 상품을 함께 읽고 활성 투표에 부분 인덱스를 추가했습니다.</dd></div><div><dt>검증</dt><dd>PostgreSQL에 목록별 20건을 넣고 Hibernate 통계를 초기화한 뒤 준비한 SQL 문 수를 셌습니다. 응답 시간은 측정 범위에서 제외했습니다.</dd></div></dl>
+ <div class="refs"><a href="https://github.com/SaGongSa-404/404_BE/pull/246">PR #246<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/SaGongSa-404/404_BE/blob/9f87823e9f26fbcc84ecd6a0fbb74f54f5351d95/src/test/java/com/sagongsa/backend/mypage/MypageQueryCountIntegrationTest.java#L45-L89">통합 테스트<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </article><article>
+ <h3><small>02</small> 결정과 예산을 함께 저장하기</h3>
+ <p class="result">저장 실패 시 전체 취소 · 중복 차감 방지</p>
+ <dl class="entries"><div><dt>문제</dt><dd>구매를 확정하면 위시 상태, 월 예산, 알림과 결정 이력이 바뀝니다. 알림만 저장에 실패해도 예산과 이력이 어긋날 수 있습니다.</dd></div><div><dt>구현</dt><dd>네 변경을 하나의 트랜잭션에 넣고 결정 시점의 기록을 결과로 돌려줬습니다. 금액 범위와 중복 조건은 PostgreSQL 제약으로도 검사했습니다.</dd></div><div><dt>검증</dt><dd>Testcontainers에서 PostgreSQL과 Flyway를 실행했습니다. 알림 저장이 실패하면 앞선 쓰기도 취소되고, 같은 결정을 동시에 완료해도 예산이 한 번만 바뀌는지 확인했습니다.</dd></div></dl>
+ <div class="refs"><a href="https://github.com/SaGongSa-404/404_BE/pull/6">PR #6<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/SaGongSa-404/404_BE/pull/20">PR #20<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/SaGongSa-404/404_BE/pull/48">PR #48<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/SaGongSa-404/404_BE/blob/9f87823e9f26fbcc84ecd6a0fbb74f54f5351d95/src/test/java/com/sagongsa/backend/decision/DecisionApiIntegrationTest.java#L51-L96">통합 테스트<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </article><article>
+ <h3><small>03</small> 늦게 끝난 워커의 덮어쓰기 차단</h3>
+ <p class="result">재선점 후 이전 시도의 성공과 실패 모두 차단</p>
+ <dl class="entries"><div><dt>문제</dt><dd>상품 수집 작업이 지연돼 다른 워커가 작업을 이어받아도 이전 워커가 뒤늦게 성공이나 실패를 기록할 수 있었습니다.</dd></div><div><dt>구현</dt><dd>요청에는 202와 조회 주소를 반환하고 PostgreSQL 큐에서 SKIP LOCKED로 작업을 가져왔습니다. 같은 URL은 한 번만 수집하고, 시도 번호가 맞아야 대표 작업과 연결된 작업을 갱신합니다.</dd></div><div><dt>검증</dt><dd>작업을 만료시킨 뒤 이전 시도의 성공과 실패를 각각 전달했습니다. 새 작업과 대기 중인 후속 작업이 모두 바뀌지 않는지 확인했습니다.</dd></div></dl>
+ <div class="refs"><a href="https://github.com/SaGongSa-404/404_BE/pull/191">PR #191<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/SaGongSa-404/404_BE/pull/224">PR #224<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/SaGongSa-404/404_BE/pull/260">PR #260<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/SaGongSa-404/404_BE/blob/9f87823e9f26fbcc84ecd6a0fbb74f54f5351d95/src/test/java/com/sagongsa/backend/itemimport/job/ShoppingImportJobOwnershipIntegrationTest.java">통합 테스트<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </article><article>
+ <h3><small>04</small> 트래픽 전환 전에 새 버전 확인하기</h3>
+ <p class="result">단일 QA 가상 머신에서 전환과 복귀 확인</p>
+ <dl class="entries"><div><dt>문제</dt><dd>QA 서버의 기존 프로세스를 바로 교체하면 새 버전이 준비되는 동안 요청이 실패할 수 있었습니다.</dd></div><div><dt>구현</dt><dd>8081에서 새 버전을 실행하고 /health를 확인한 뒤 Caddy를 전환했습니다. 8080 교체가 끝나면 원래 포트로 돌아가고, 실패하면 8081로 요청을 보냅니다.</dd></div><div><dt>검증</dt><dd>GCP QA 서버에서 포트 전환과 복귀를 리허설했습니다. 단일 서버 장애는 남으며, 스키마 변경 시 두 버전의 호환성을 별도로 확인해야 합니다.</dd></div></dl>
+ <div class="refs"><a href="https://github.com/SaGongSa-404/404_BE/pull/174">PR #174<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/SaGongSa-404/404_BE/pull/253">요청 제한 및 지표 · #253<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </article>
+ </div>
+ <div class="extra"><b>위시 등록의 멱등성</b> 사용자와 Idempotency-Key를 묶어 재전송에는 기존 결과를 돌려주고, 같은 상품을 별도로 저장하는 요청은 허용했습니다. <a href="https://github.com/SaGongSa-404/404_BE/pull/180">PR #180<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </div>
+ <div class="folio"><span>박재홍 · 백엔드 엔지니어</span><a href="https://github.com/PHJ2000">github.com/PHJ2000<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><b>02 / 04</b></div>
+ </section><section class="sheet sheet-3">
+ <div class="mast"><strong>PHJ2000</strong><span>PROJECT 02</span><span>2026.12.12 · KST</span></div>
+ <div class="paper-body"><div class="paper-header">
+ <h2>Beach Complex</h2><span>2025.10 — 2026.11</span></div>
+ <div class="paper-role">백엔드 · 인프라 · 79 PR <span><a href="https://github.com/Beach-complex/Beach_complex">Beach-complex/Beach_complex<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></span></div>
+ <p>위치에 따라 가까운 해수욕장의 날씨와 혼잡도를 보여주고 예약과 알림을 제공하는 서비스입니다. 백엔드와 AWS 배포, 로그와 요청 추적 환경을 맡았습니다.</p>
+ <div class="paper-cases">
+ <article>
+ <h3><small>01</small> 동시에 들어온 예약 10건을 처리하는 법</h3>
+ <p class="result">201 응답 1건 · 409 응답 9건 · DB 저장 1건</p>
+ <dl class="entries"><div><dt>문제</dt><dd>같은 사용자가 같은 해수욕장과 시각을 예약하면 두 요청이 사전 조회를 모두 통과할 수 있습니다. 중복 응답도 충돌 시점에 따라 달랐습니다.</dd></div><div><dt>구현</dt><dd>DB의 UNIQUE 제약을 유지하고, 저장 중에 중복이 확인돼도 HTTP 409와 오류 코드 RESERVATION_DUPLICATE를 돌려주도록 통일했습니다.</dd></div><div><dt>검증</dt><dd>고정 시각과 실제 저장소를 사용해 MockMvc에서 스레드 10개로 요청했습니다. 응답 수와 최종 DB 행을 함께 검사하고, 취소 뒤 재예약도 확인했습니다.</dd></div></dl>
+ <div class="refs"><a href="https://github.com/Beach-complex/Beach_complex/pull/155">PR #155<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/blob/35123a7a0120f009fe55fde35a5c30b14393b835/src/test/java/com/beachcheck/reservation/integration/ReservationControllerIntegrationTest.java#L511-L599">통합 테스트<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </article><article>
+ <h3><small>02</small> 재시작 후에도 이어지는 인증 메일</h3>
+ <p class="result">작업과 시도 이력을 보존하고 최대 4회 시도</p>
+ <dl class="entries"><div><dt>문제</dt><dd>서버가 꺼지면 메모리에서 대기하던 발송 작업과 재시도 상태가 함께 사라졌습니다.</dd></div><div><dt>구현</dt><dd>인증 토큰과 암호화한 메일 작업을 함께 저장했습니다. 워커는 시도 번호를 먼저 기록하고 트랜잭션 밖에서 SMTP를 호출합니다. 점유 기간이 만료되면 다른 워커가 이어받습니다.</dd></div><div><dt>검증</dt><dd>같은 DB로 서버 컨텍스트를 다시 띄우고 두 워커의 동시 실행과 늦은 완료를 재현했습니다. SMTP 수락 뒤 DB 기록이 실패하면 메일이 중복 발송될 수 있습니다.</dd></div></dl>
+ <div class="refs"><a href="https://github.com/Beach-complex/Beach_complex/pull/271">PR #271<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/blob/35123a7a0120f009fe55fde35a5c30b14393b835/src/test/java/com/beachcheck/auth/integration/EmailJobIntegrationTest.java#L73-L298">통합 테스트<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </article><article>
+ <h3><small>03</small> 비동기 작업까지 요청 흐름 추적하기</h3>
+ <p class="result">Grafana에서 요청 로그와 Trace를 양방향으로 연결</p>
+ <dl class="entries"><div><dt>문제</dt><dd>HTTP 요청, 이메일, 스케줄러가 따로 로그를 남겨 어느 단계부터 처리가 지연됐는지 파악하기 어려웠습니다.</dd></div><div><dt>구현</dt><dd>Micrometer와 OpenTelemetry로 구간을 나누고 로그에 trace ID를 연결했습니다. 복구한 이메일은 원래 요청과 Span Link로 잇고 Alloy와 Loki로 로그를 수집했습니다.</dd></div><div><dt>검증</dt><dd>메모리 내보내기 도구로 부모 구간과 오류 전달, 작업이 끝난 뒤 로그 문맥 정리를 확인했습니다. 스케줄러 결과는 성공, 건너뜀, 오류 세 값으로 제한했습니다.</dd></div></dl>
+ <div class="refs"><a href="https://github.com/Beach-complex/Beach_complex/pull/236">PR #236<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/pull/237">PR #237<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/pull/243">PR #243<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/pull/244">PR #244<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/pull/246">PR #246<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/pull/264">PR #264<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </article><article>
+ <h3><small>04</small> 빌드부터 EC2 배포까지 실패 지점 기록</h3>
+ <p class="result">9월 18일 배포 성공 · 11월 1일 SSH 단계 실패</p>
+ <dl class="entries"><div><dt>문제</dt><dd>이미지 빌드가 끝나도 서버 접속이나 설정 문제로 서비스가 시작되지 않을 수 있습니다.</dd></div><div><dt>구현</dt><dd>이미지에 커밋 SHA를 붙여 GHCR에 올리고 EC2에서는 환경 파일로 설정을 주입했습니다. 배포 뒤 Actuator로 상태를 확인하고 실패하면 컨테이너 상태와 로그를 남겼습니다.</dd></div><div><dt>검증</dt><dd>2026년 11월 1일 실행은 이미지 업로드 후 EC2 SSH 연결에서 멈췄습니다. 이후 배포가 복구됐다는 기록은 집계일에 확인하지 못했습니다.</dd></div></dl>
+ <div class="refs"><a href="https://github.com/Beach-complex/Beach_complex/pull/209">PR #209<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/pull/216">PR #216<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/actions/runs/35329635508">09.18 · 성공<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/Beach-complex/Beach_complex/actions/runs/41298701025">11.01 · 실패<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </article>
+ </div>
+ <div class="extra"><b>외부 데이터 수집</b> 혼잡도와 날씨를 주기적으로 수집해 관측 이력과 조회용 현재 상태를 분리했습니다. 응답이 없는 지점은 건너뛰고 다른 지점을 계속 처리합니다. <a href="https://github.com/Beach-complex/Beach_complex/pull/96">PR #96<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </div>
+ <div class="folio"><span>박재홍 · 백엔드 엔지니어</span><a href="https://github.com/PHJ2000">github.com/PHJ2000<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><b>03 / 04</b></div>
+ </section><section class="sheet sheet-4">
+ <div class="mast"><strong>PHJ2000</strong><span>CONTRIBUTIONS</span><span>2026.12.12 · KST</span></div>
+ <div class="paper-body">
+ <h2>외부 프로젝트 기여</h2>
+ <p>외부 저장소 79곳에서 PR 110건이 병합됐습니다. 아래 검증 결과는 각 PR에 적은 기록입니다.</p>
+ <div class="paper-oss"><article>
+ <a href="https://github.com/networknt/json-schema-validator" class="repo">networknt/json-schema-validator<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a>
+ <code>9007199254740993 % 2</code>
+ <h3>큰 정수의 배수 판정 오류</h3>
+ <p>정수 9007199254740993이 double 변환으로 짝수가 되던 문제를 고쳤습니다. multipleOf 검사에서 정수와 BigDecimal을 보존합니다. JSON을 읽을 때 이미 잃은 정밀도는 복구할 수 없습니다.</p>
+ <p class="verify">master 138건, 2.x 136건 회귀 테스트 통과</p>
+ <div class="refs"><a href="https://github.com/networknt/json-schema-validator/pull/1290">PR #1290<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><a href="https://github.com/networknt/json-schema-validator/pull/1291">PR #1291<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </article>
+<article>
+ <a href="https://github.com/RoaringBitmap/RoaringBitmap" class="repo">RoaringBitmap/RoaringBitmap<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a>
+ <code>Roaring64Bitmap.remove()</code>
+ <h3>삭제 뒤 깨지는 직렬화 결과</h3>
+ <p>요소를 지울 때 비트맵 컨테이너가 배열로 바뀌어도 이전 참조가 남았습니다. 교체한 컨테이너를 반영해 직렬화한 데이터를 다시 읽을 수 있게 했습니다.</p>
+ <p class="verify">서로 다른 상위 키 3개로 전환 임계값 재현</p>
+ <div class="refs"><a href="https://github.com/RoaringBitmap/RoaringBitmap/pull/853">PR #853<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </article>
+<article>
+ <a href="https://github.com/javaparser/javaparser" class="repo">javaparser/javaparser<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a>
+ <code>- -x   ≠   --x</code>
+ <h3>출력 과정에서 바뀌는 연산자</h3>
+ <p>단항 마이너스 두 개가 감소 연산자로 합쳐져 식의 의미가 달라졌습니다. 프린터 세 곳에서 토큰 경계를 지키고 기존 증가·감소 연산자를 유지했습니다.</p>
+ <p class="verify">회귀 테스트 33건 중 수정 전 22건 실패, 수정 후 모두 통과</p>
+ <div class="refs"><a href="https://github.com/javaparser/javaparser/pull/5151">PR #5151<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </article>
+<article>
+ <a href="https://github.com/jdbc-observations/datasource-proxy" class="repo">jdbc-observations/datasource-proxy<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a>
+ <code>NUL   →   \u0000</code>
+ <h3>제어 문자가 든 JDBC 로그</h3>
+ <p>SQL에 NUL 같은 제어 문자가 있으면 JSON 로그를 읽을 수 없었습니다. 짧은 이스케이프는 유지하고 나머지 제어 문자를 유니코드로 이스케이프했습니다.</p>
+ <p class="verify">Java 8 테스트 533건 통과, JSON 파서로 원문 복원 확인</p>
+ <div class="refs"><a href="https://github.com/jdbc-observations/datasource-proxy/pull/135">PR #135<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </article></div>
+ <p class="fine">PHJ2000이 작성하고 병합된 공개 PR 기준입니다. 외부 기여에서는 본인 소유 저장소와 두 서비스의 팀 저장소, 스터디 및 워크숍을 제외했습니다. 같은 수정을 여러 브랜치에 반영한 경우 PR마다 한 건으로 셌습니다.</p>
+ <div class="closing"><strong>박재홍</strong> <a class="email" data-mail data-address hidden></a> <a href="https://github.com/PHJ2000">GitHub<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div>
+ </div>
+ <div class="folio"><span>박재홍 · 백엔드 엔지니어</span><a href="https://github.com/PHJ2000">github.com/PHJ2000<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a><b>04 / 04</b></div>
+ </section></div></main>
+<footer><div class="wrap">
+ <div><h2>박재홍 · 백엔드 엔지니어</h2><div class="contacts"><a class="email" data-mail data-address hidden></a><a href="https://github.com/PHJ2000">GitHub<svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16"><path d="M4 14 14 4M4 4h10v10"/></svg></a></div></div>
+ <a class="button solid" href="portfolio.pdf" download><svg aria-hidden="true" viewBox="0 0 18 18" width="17" height="17"><path d="M9 2v10m-4-4 4 4 4-4M3 13v3h12v-3"/></svg> 포트폴리오 PDF</a>
+ <a href="#top" class="to-top">처음으로 ↑</a>
+</div></footer>
+<div id="notice" role="status"></div>
 
-<script>
-  // 메일 주소는 수집 봇이 바로 읽지 못하도록 런타임에 조립한다.
-  const mail = ['koreaworldclass', 'gmail.com'].join('@');
-  document.querySelectorAll('[data-mail]').forEach(a => a.href = 'mailto:' + mail);
-  document.querySelectorAll('[data-mail-text]').forEach(s => s.textContent = mail);
-  // 인쇄할 때 PR 전체 목록을 펼친다.
-  addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(d => d.open = true));
-</script>
-<!-- Cloudflare Web Analytics -->
-<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3a132c5870554146ba1127223fb0ed6e"}'></script>
-<!-- End Cloudflare Web Analytics -->
 </body>
 </html>
-

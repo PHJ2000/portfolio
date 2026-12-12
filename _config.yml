@@ -1,0 +1,8 @@
+# Static files only. Keep development files out of the GitHub Pages build.
+exclude:
+  - _studio
+  - node_modules
+  - package.json
+  - package-lock.json
+  - README.md
+  - .work

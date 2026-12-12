@@ -1,0 +1,17 @@
+{
+  "name": "phj2000-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "build": "node _studio/build.mjs",
+    "check": "node _studio/build.mjs --check && node --test _studio/data.test.mjs",
+    "preview": "node _studio/preview.mjs",
+    "test": "npm run check && node _studio/browser.mjs",
+    "pdf": "node _studio/pdf.mjs",
+    "fonts": "python3 _studio/fonts.py",
+    "snapshot": "node _studio/snapshot.mjs"
+  },
+  "devDependencies": { "playwright": "1.66.0", "@axe-core/playwright": "4.14.1" }
+}
